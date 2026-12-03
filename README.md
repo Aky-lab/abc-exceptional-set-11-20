@@ -3,6 +3,8 @@
 **Status:** Public preprint for independent mathematical and computational review. The exact rational LP Farkas proof trees are verified with zero floating-point tolerance; the analytic and Diophantine cut proofs remain unverified by independent human referees.  
 **Project director and corresponding author:** Akram Younso · [AkramYounso@protonmail.com](mailto:AkramYounso@protonmail.com)
 
+[Immutable release v1.0.0](https://github.com/Aky-lab/abc-exceptional-set-11-20/releases/tag/v1.0.0) · [ABC Papers Hub index (private)](https://github.com/Aky-lab/abc-papers-hub#papers-index)
+
 ## Core Claims (Strictly Scoped)
 1. **Theorem 1.1 (Certified $11/20$ Exceptional-Set Bound):** Unconditionally, for every $\lambda \in (0, 1]$ and every $\varepsilon > 0$,
    $$N_\lambda(X) \;\ll_\varepsilon\; X^{\frac{11}{20} + \varepsilon} \;=\; X^{0.55 + \varepsilon},$$
