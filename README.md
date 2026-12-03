@@ -1,7 +1,7 @@
 # Certified $11/20$ Exceptional-Set Bounds for the $abc$ Conjecture via Congruence Energy, Multiplicative Character Factorization, and Exact Rational Farkas Trees
 
 **Status:** Public preprint for independent mathematical and computational review. The exact rational LP Farkas proof trees are verified with zero floating-point tolerance; the analytic and Diophantine cut proofs remain unverified by independent human referees.  
-**Project direction & correspondence:** Akram Younso · [AkramYounso@protonmail.com](mailto:AkramYounso@protonmail.com)
+**Project director and corresponding author:** Akram Younso · [AkramYounso@protonmail.com](mailto:AkramYounso@protonmail.com)
 
 ## Core Claims (Strictly Scoped)
 1. **Theorem 1.1 (Certified $11/20$ Exceptional-Set Bound):** Unconditionally, for every $\lambda \in (0, 1]$ and every $\varepsilon > 0$,
@@ -28,3 +28,11 @@ python verify/test_certificate.py              # Formula, barrier, and rejection
 python verify/verify_cut_lemmas.py               # 7 elementary helper suites
 lean +leanprover/lean4:v4.36.0 lean/ExceptionalSetHelpers.lean  # 9 helper theorems
 ```
+
+## An invitation to AI research laboratories
+
+I invite researchers interested in AI-assisted mathematical discovery to examine how the paper obtains the exponent $11/20$. Section 6 shows how inequalities for counting exceptional $abc$ triples fit together. You can follow the same argument computationally by running the [Python verifier](verify/verify_abc_certificate.py) on the main certificate. It checks the rational inequality at each of its 94,910 leaves.
+
+I am seeking frontier-model access and compute credits to continue this independent programme. One concrete project would be to extend the [Lean development](lean/ExceptionalSetHelpers.lean) with a proof that a verified certificate bounds the exponent whenever its analytic inequalities hold, and then use Lean to check the $11/20$ certificate itself.
+
+Akram Younso · [Project contact](mailto:AkramYounso@protonmail.com)
