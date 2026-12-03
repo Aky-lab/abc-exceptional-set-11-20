@@ -1,0 +1,821 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[margin=1.04in]{geometry}
+\pagestyle{plain}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\Vol}{Vol}
+\DeclareMathOperator{\lc}{lc}
+
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\AAaff}{\mathbb{A}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Qcal}{\mathcal{Q}}
+\newcommand{\Rcal}{\mathcal{R}}
+\newcommand{\Scal}{\mathcal{S}}
+\newcommand{\Tcal}{\mathcal{T}}
+\newcommand{\Ucal}{\mathcal{U}}
+\newcommand{\Vcal}{\mathcal{V}}
+\newcommand{\Mcal}{\mathcal{M}}
+\newcommand{\Ycal}{\mathcal{Y}}
+\newcommand{\Pcal}{\mathcal{P}}
+\newcommand{\Wtil}{\widetilde{W}}
+\newcommand{\Util}{\widetilde{\Ucal}}
+
+\title[Certified $11/20$ Exceptional-Set Bounds for the $abc$ Conjecture]{Certified $11/20$ Exceptional-Set Bounds for the $abc$ Conjecture via Congruence Energy, Multiplicative Character Factorization, and Exact Rational Farkas Trees}
+\author{Akram Younso}
+\email{AkramYounso@protonmail.com}
+\thanks{Project direction and correspondence: Akram Younso (\texttt{AkramYounso@protonmail.com}).}
+\date{December 3, 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $N_\lambda(X)$ count coprime positive integer triples $a+b=c\le X$ with $\rad(abc)<c^\lambda$. We prove
+\[
+  N_\lambda(X)\ll_\varepsilon X^{11/20+\varepsilon}
+  \qquad(0<\lambda\le1).
+\]
+The exponents of Bernert, Browning, Lichtman and Ter\"av\"ainen are $3/5$ for $\lambda<1$ and $13/20$ at $\lambda=1$. We retain the full tail in their anatomic decomposition and combine power congruence lattices, bounds for integral points on curves and surfaces, windowed additive energy, and multiplicative character moments. Exact rational dual certificates complete the resulting linear inequalities at ten values of $\lambda$ between $9/11$ and $2$.
+
+At $\lambda=7/8$ the exponent is $62/125$. Varying the radical budget in the same certificates gives $N_\lambda(X)=o(X^{1/2})$ for each fixed $0<\lambda<1229/1398$ and $N_\lambda(X)\ll_\varepsilon X^{3/5+\varepsilon}$ through $\lambda=88/85$. Four congruence cuts alone recover Kane's upper-bound exponent throughout $2\le\lambda\le3$. Finally, the symmetric fifth-power exponent vector satisfies every cut disjunction at $D=1/2$. We classify the ten ordered power triples for which the corresponding balanced scales have total radical exponent one.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+For a positive integer $n$, let $\rad(n) := \prod_{p \mid n} p$ denote its squarefree kernel. For $\lambda > 0$ and $X \ge 2$, define the $abc$ exceptional-set counting function
+\[
+N_\lambda(X) \;:=\; \#\bigl\{(a,b,c) \in \NN^3 : a+b=c \le X,\;\; \gcd(a,b,c) = 1,\;\; \rad(abc) < c^\lambda\bigr\}.
+\]
+The Masser--Oesterl\'e $abc$ conjecture asserts that $N_\lambda(X) = O_\lambda(1)$ for every $\lambda < 1$, whereas unconditional pointwise results remain subexponential (Stewart--Yu~\cite{SY01} and Pasten~\cite{Pas24}). For fixed $\lambda > 1$, Mazur~\cite{Maz00} asked whether $N_\lambda(X)$ has exact order $X^{\lambda-1}$; Kane~\cite{Kan15} answered this affirmatively at the exponent level for $2\le\lambda\le3$, showing $N_\lambda(X) = X^{\lambda-1+o(1)}$. For $\lambda \in (0, 2)$, de Bruijn's estimate~\cite{dB62} $\#\{n \le x : \rad(n) \le x^\lambda\} \ll_\varepsilon x^{\lambda+\varepsilon}$ yields the classical ``trivial bound'' $N_\lambda(X) \ll_\varepsilon X^{2\lambda/3 + \varepsilon}$.
+
+In a breakthrough work, Bernert, Browning, Lichtman, and Ter\"av\"ainen~\cite{BBLT25} introduced an anatomic factorization coupled with geometry of numbers and Fourier analysis to obtain the first power savings below $2\lambda/3$, proving
+\begin{align}
+N_\lambda(X) &\;\ll_\varepsilon\; X^{\frac{23\lambda + 3}{40} + \varepsilon} \qquad (\lambda \in (0, 2]), \label{eq:bblt-general}\\
+N_\lambda(X) &\;\ll_{\lambda,\varepsilon}\; X^{\frac{3}{5} + \varepsilon} \qquad\;\;\; (\lambda \in (0, 1)). \label{eq:bblt-opt}
+\end{align}
+Estimate~\eqref{eq:bblt-general} beats $2\lambda/3$ for $\lambda \in (\frac{9}{11}, 2]$, while~\eqref{eq:bblt-opt} beats $2\lambda/3$ for $\lambda \in (\frac{9}{10}, 1)$.
+
+\subsection{Main Theorems}
+
+In this paper we lower the unconditional exceptional-set exponent from $\frac{3}{5} = 0.600$ down to $\frac{11}{20} = 0.550$ uniformly across $\lambda \in (0, 1]$ (including the boundary $\lambda = 1$, where~\eqref{eq:bblt-general} gives $\frac{13}{20} = 0.650$).
+
+\begin{theorem}[Certified $11/20$ Exceptional-Set Bound]\label{thm:11-20}
+Unconditionally, for every $\lambda \in (0, 1]$ and every $\varepsilon > 0$,
+\[
+N_\lambda(X) \;\ll_\varepsilon\; X^{\frac{11}{20} + \varepsilon} \;=\; X^{0.55 + \varepsilon}.
+\]
+In particular, $N_\lambda(X) = o(X^{2\lambda/3})$ for every $\lambda \in (\frac{33}{40}, 1]$ (improving the non-triviality threshold of~\eqref{eq:bblt-opt} from $\frac{9}{10} = 0.900$ down to $\frac{33}{40} = 0.825$).
+\end{theorem}
+
+Applying the same analytic framework and exact rational branch-and-bound Farkas certification across a $10$-point grid on $[\frac{9}{11}, 2]$ improves every point over~\eqref{eq:bblt-general}--\eqref{eq:bblt-opt} and breaks strictly below the square-root threshold $X^{1/2}$ at $\lambda = \frac{7}{8}$.
+
+\begin{theorem}[Certified $10$-Point $\lambda$-Curve on {$[\frac{9}{11}, 2]$}]\label{thm:lambda-curve}
+For each pair $(\lambda, D^*(\lambda))$ in Table~\ref{tab:lambda-curve} and every $\varepsilon > 0$, we have unconditionally
+\[
+N_\lambda(X) \;\ll_\varepsilon\; X^{D^*(\lambda) + \varepsilon}.
+\]
+In particular:
+\begin{enumerate}
+\item At $\lambda = \frac{7}{8}$, $N_{7/8}(X) \ll_\varepsilon X^{62/125 + \varepsilon} = X^{0.496 + \varepsilon}$, which gives $N_{7/8}(X)=o(X^{1/2})$ on choosing $0<\varepsilon<1/250$.
+\item At $\lambda = 2$, $N_2(X) \ll_\varepsilon X^{1 + \varepsilon}$, recovering Kane's sharp exponent~\cite{Kan15} (matching the elementary lower bound $N_2(X) \ge \lfloor X\rfloor-1$ from $(1, b, b+1)$) via a $15$-leaf elementary congruence-lattice certificate using no determinant method.
+\end{enumerate}
+\end{theorem}
+
+The following obstruction concerns the exponents obtained by the stated estimates. It is independent of the existence of exceptional triples of any specified dyadic shape.
+
+\begin{theorem}[Method-Specific $D = 1/2$ Structural Barrier]\label{thm:barrier}
+Consider the symmetric $(1,5)$ exponent vector at $\lambda=\alpha=1$, with $a_1=a_5=b_1=b_5=c_1=c_5=1/6$ and all other coordinate and tail weights zero. It represents the scales
+\begin{equation}\label{eq:fifth-power-barrier}
+x_1 x_5^5 + y_1 y_5^5=z_1 z_5^5,\qquad
+x_1,x_5,y_1,y_5,z_1,z_5\asymp B=X^{1/6}.
+\end{equation}
+At $D=1/2$ this vector satisfies all base rows and at least one branch of each admissible disjunction in Sections~\ref{sec:lattices}--\ref{sec:multiplicative}. The same exponent is a floor for full-circle products of three $L^p$ norms with $p\ge2$ on full side sets of size $B^{2+o(1)}$, for counting all three fixed variables at unit cost per fiber, and for summing a uniform linear allowance over all choices of two fixed variables.
+Moreover, among general balanced mixed-power configurations $x u^{k_a} + y v^{k_b} = z w^{k_c}$ ($2 \le k_a \le k_b \le k_c$) with $x,u\asymp X^{1/(k_a+1)}$, $y,v\asymp X^{1/(k_b+1)}$, $z,w\asymp X^{1/(k_c+1)}$, the simultaneous conditions $L = 1$ and diagonal barrier $D = \frac{1}{2}$ hold if and only if
+\begin{equation}\label{eq:egyptian}
+\frac{1}{k_a + 1} + \frac{1}{k_b + 1} + \frac{1}{k_c + 1} \;=\; \frac{1}{2},
+\end{equation}
+which has exactly ten integer solutions, of which $(k_a, k_b, k_c) = (5, 5, 5)$ is the unique symmetric solution.
+\end{theorem}
+
+\begin{remark}[Scope]\label{rem:scope}
+Theorems~\ref{thm:11-20} and~\ref{thm:lambda-curve} bound the global counting function $N_\lambda(X)$ of exceptional triples up to height $X$; they do not prove the pointwise $abc$ conjecture $c \ll_\varepsilon \rad(abc)^{1+\varepsilon}$. Likewise, Theorem~\ref{thm:barrier} is a barrier for the specified estimates and does not rule out genuine oscillatory cancellation inside the triple integral $\int_0^1 S_a S_b S_c\,d\theta$ or sub-linear $O_\varepsilon(B^{1-\delta+\varepsilon})$ point counts on the four-variable fibers of~\eqref{eq:fifth-power-barrier}.
+\end{remark}
+
+\subsection{Notation}
+We write $x \sim Y$ to mean $x \in [Y, 2Y) \cap \ZZ$ (with $Y \ge 1$), and $e(\theta) := e^{2\pi i\theta}$. Throughout, $K := 10$ is fixed. In products of integer factors and in divisibility conditions a subscripted side variable denotes the integer coordinate; in linear forms in the exponents it denotes the logarithm to base $X$ of its dyadic lower endpoint. We denote by $\tau(n)$ (resp.\ $\tau_r(n)$) the standard divisor function (resp.\ $r$-fold divisor function) and by $\omega(n)$ the number of distinct prime factors of $n$; we repeatedly use $\tau_r(n) \ll_{r,\varepsilon} n^\varepsilon$ and $C^{\omega(n)} \ll_{C,\varepsilon} n^\varepsilon$ for fixed $r, C \ge 1$.
+
+\section{Anatomic Reduction with \texorpdfstring{$(K+1)$}{(K+1)}-Full Tail and Base Linear System}\label{sec:anatomic}
+
+Unlike~\cite[\S2]{BBLT25}, which absorbs prime powers of exponent $> d(\varepsilon_0)$ into a fixed power coordinate $n_k$ (introducing an $O(\varepsilon_0)$ radical slack that requires $\lambda < 1$ in~\eqref{eq:bblt-opt}), we keep $K = 10$ fixed and separate all prime powers of exponent $\ge K+1$ into an explicit $(K+1)$-full tail factor. This yields exact inequalities with zero $\varepsilon_0$-loss in $a+b+c \le \lambda$, allowing Theorem~\ref{thm:11-20} to hold up to and including $\lambda = 1$, and simultaneously permits the tail itself to serve as a congruence modulus in Sections~\ref{sec:parseval}--\ref{sec:multiplicative}.
+
+\subsection{Exact \texorpdfstring{$K$}{K}-Truncated Anatomic Decomposition and Sign-Invariant Ordering}
+
+Let $(a_{\mathrm{int}}, b_{\mathrm{int}}, c_{\mathrm{int}})$ be counted by $N_\lambda(X)$ with $c_{\mathrm{int}} \in (X/2, X]$. Since $a_{\mathrm{int}} + b_{\mathrm{int}} = c_{\mathrm{int}} > X/2$, exchanging $a_{\mathrm{int}}$ and $b_{\mathrm{int}}$ if necessary (losing a factor at most $2$) ensures $1 \le a_{\mathrm{int}} \le b_{\mathrm{int}} < c_{\mathrm{int}} \le X$, whence $b_{\mathrm{int}} \in (X/4, X]$ and $c_{\mathrm{int}} \in (X/2, X]$. Next, order the two $X$-scale variables by their radicals:
+\begin{itemize}
+\item if $\rad(b_{\mathrm{int}}) \ge \rad(c_{\mathrm{int}})$, put $(u, v, w) := (a_{\mathrm{int}}, b_{\mathrm{int}}, c_{\mathrm{int}})$ and $(\epsilon_1, \epsilon_2) := (+1, -1)$;
+\item if $\rad(b_{\mathrm{int}}) < \rad(c_{\mathrm{int}})$, put $(u, v, w) := (a_{\mathrm{int}}, c_{\mathrm{int}}, b_{\mathrm{int}})$ and $(\epsilon_1, \epsilon_2) := (-1, +1)$.
+\end{itemize}
+In both cases, $u, v, w \in \NN$ are pairwise coprime and satisfy
+\begin{equation}\label{eq:signed-abc}
+u + \epsilon_1 v + \epsilon_2 w = 0, \quad u \le X/2, \quad v, w \in (X/4, X], \quad \rad(v) \ge \rad(w), \quad \rad(uvw) < X^\lambda.
+\end{equation}
+Notice that every estimate in Sections~\ref{sec:anatomic}--\ref{sec:multiplicative} will be proved uniformly for both sign pairs $(\epsilon_1, \epsilon_2) \in \{(+1, -1), (-1, +1)\}$.
+
+Every positive integer $n \le X$ factors uniquely into pairwise coprime integers
+\begin{equation}\label{eq:k-decomp}
+n \;=\; n_{>K}\prod_{j=1}^K n_j^j, \qquad n_j := \prod_{p^j \parallel n} p \;\text{ (squarefree)},\qquad n_{>K} := \prod_{\substack{p^e \parallel n \\ e \ge K+1}} p^e \;\text{ ($(K+1)$-full)}.
+\end{equation}
+
+\begin{lemma}[Rankin Cardinality Bound for $(K+1)$-Full Tails]\label{lem:rankin-tail}
+For every $\delta > 0$, every $X \ge 2$, and every $R \ge 1$,
+\[
+\#\bigl\{m \in [1, X] \cap \ZZ : m \text{ is $(K+1)$-full and } \rad(m) \in [R, 2R)\bigr\} \;\ll_\delta\; X^\delta R.
+\]
+\end{lemma}
+
+\begin{proof}
+For any fixed squarefree integer $r \ge 1$, Rankin's trick gives
+\[
+\#\{m \le X : \rad(m) = r\} \;\le\; \sum_{\substack{m \ge 1 \\ \rad(m) = r}} \left(\frac{X}{m}\right)^\delta \;=\; X^\delta \prod_{p \mid r} \sum_{e=1}^\infty p^{-e\delta} \;=\; X^\delta \prod_{p \mid r} \frac{1}{p^\delta - 1} \;\le\; C(\delta)\, X^\delta,
+\]
+where $C(\delta) := \prod_{p < 2^{1/\delta}} (p^\delta - 1)^{-1} < \infty$ because all omitted factors are at most one and every displayed factor is greater than one. Summing over the at most $\lceil R\rceil$ squarefree integers $r \in [R, 2R)$ yields the claim.
+\end{proof}
+
+Applying~\eqref{eq:k-decomp} to $u, v, w$ and dyadically localizing $u \sim X^\alpha$ ($\alpha \in [0, 1]$), $u_j \sim A_j$, $v_j \sim B_j$, $w_j \sim C_j$ ($1 \le j \le K$), $\rad(u_{>K}) \sim A_{\mathrm{tail}}$, $\rad(v_{>K}) \sim B_{\mathrm{tail}}$, $\rad(w_{>K}) \sim C_{\mathrm{tail}}$, and $u_{>K} \sim U_{\mathrm{tail}}$, $v_{>K} \sim V_{\mathrm{tail}}$, $w_{>K} \sim W_{\mathrm{tail}}$ decomposes~\eqref{eq:signed-abc} into at most $O_K((\log X)^{3K+7}) \ll_\varepsilon X^\varepsilon$ dyadic boxes. Fix a box realizing the maximum count $B_K = X^D$, and define the real non-negative logarithmic exponents
+\begin{align*}
+a_j &:= \log_X A_j, & b_j &:= \log_X B_j, & c_j &:= \log_X C_j \qquad (1 \le j \le K), \\
+a_{\mathrm{tail}} &:= \log_X A_{\mathrm{tail}}, & b_{\mathrm{tail}} &:= \log_X B_{\mathrm{tail}}, & c_{\mathrm{tail}} &:= \log_X C_{\mathrm{tail}}, \\
+a &:= a_{\mathrm{tail}} + \sum_{j=1}^K a_j, & b &:= b_{\mathrm{tail}} + \sum_{j=1}^K b_j, & c &:= c_{\mathrm{tail}} + \sum_{j=1}^K c_j,
+\end{align*}
+together with $L := a+b+c$, $\sigma_0 := \alpha := \log_X(\min u \text{ in box}) \in [0, 1]$, and $\sigma_1 := \sigma_2 := 1$. Let $\Ucal_0, \Ucal_1, \Ucal_2$ denote the resulting dyadic sets of values of $u, v, w$; by Lemma~\ref{lem:rankin-tail}, $|\Ucal_0| \ll_\varepsilon X^{a+\varepsilon}$, $|\Ucal_1| \ll_\varepsilon X^{b+\varepsilon}$, and $|\Ucal_2| \ll_\varepsilon X^{c+\varepsilon}$, while the tail factors $u_{>K}, v_{>K}, w_{>K}$ satisfy
+\begin{equation}\label{eq:tail-card-size}
+|\Tcal_t| \;\ll_\varepsilon\; X^{t - \sum_{j=1}^K t_j + \varepsilon}, \qquad \log_X(t_{>K}) \;=\; \sigma_t - \sum_{j=1}^K j t_j + O_K\!\left(\frac{1}{\log X}\right) \qquad (t \in \{a, b, c\}).
+\end{equation}
+
+\begin{proposition}[Anatomic Base Inequalities]\label{prop:base-anatomic}
+In every nonempty dyadic box of~\eqref{eq:signed-abc}, the exponent vector $(a_1,\dots,a_K,b_1,\dots,b_K,c_1,\dots,c_K,a,b,c,D,\alpha) \in \RR_{\ge 0}^{3K+5}$ satisfies:
+\begin{enumerate}
+\item $a + b + c \le \lambda$, $\alpha \le 1$, and $c \le b + O_K(1/\log X)$;
+\item $\sum_{j=1}^K t_j \le t$ and $(K+1)t - \sum_{j=1}^K (K+1-j) t_j \le \sigma_t$ for each $t \in \{a, b, c\}$;
+\item $D \le \min(a+b, a+c, b+c) + O(\varepsilon)+O_{K,\varepsilon}(1/\log X)$ (trivial bounds: fixing any two sides fixes the third).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $A_j \le u_j$ and $A_{\mathrm{tail}} \le \rad(u_{>K})$, we have $X^a \le \rad(u)$, and similarly $X^b \le \rad(v)$, $X^c \le \rad(w)$, whence $X^{a+b+c} \le \rad(uvw) < X^\lambda$, giving $a+b+c \le \lambda$ exactly. Likewise $\rad(w) \le \rad(v) < 2^{K+1} X^b$ gives $c \le b + (K+1)\log_X 2$. For~(2), $\sum_{j=1}^K t_j \le t$ holds because $t_{\mathrm{tail}} \ge 0$, and since $t_{>K}$ is $(K+1)$-full, $t_{>K} \ge \rad(t_{>K})^{K+1} \ge X^{(K+1)(t - \sum_{j=1}^K t_j)}$, so
+\[
+X^{\sum_{j=1}^K j t_j + (K+1)(t - \sum_{j=1}^K t_j)} \;\le\; n_{>K}\prod_{j=1}^K n_j^j=n .
+\]
+This holds for every value $n$ on the chosen side. On side $a$ take the minimum in the box, $n=X^\alpha$; on either other side use $n\le X$. Part~(3) follows since fixing any two of $(u, v, w)$ uniquely determines the third integer and hence its unique factorization~\eqref{eq:k-decomp}.
+\end{proof}
+
+\subsection{Fourier \texorpdfstring{$L^4$}{L4} Energy, \texorpdfstring{$(2,4,4)$}{(2,4,4)}-H\"older, and Three-Region Bilinear Cross-Energy}
+
+For $s \in \{0, 1, 2\} \leftrightarrow \{a, b, c\}$, define the exponential sum $S_s(\theta) := \sum_{n \in \Ucal_s} e(\theta n)$ and the power-core exponent
+\[
+A \;:=\; \max_{2 \le j \le K} \sum_{\substack{1 \le i \le K \\ j \mid i}} a_i, \qquad B \;:=\; \max_{2 \le j \le K} \sum_{\substack{1 \le i \le K \\ j \mid i}} b_i, \qquad C \;:=\; \max_{2 \le j \le K} \sum_{\substack{1 \le i \le K \\ j \mid i}} c_i.
+\]
+By exact orthogonality, $\int_0^1 |S_s(\theta)|^2\,d\theta = |\Ucal_s| \ll_\varepsilon X^{s+\varepsilon}$. By the $L^4$ moment argument of~\cite[Proposition~3.1]{BBLT25}---applying Cauchy--Schwarz over all coordinates not divisible by $j$ (including the tail factor $n_{>K}$) and using that $x^j - y^j = m \neq 0$ has $O_\varepsilon(|m X|^\varepsilon)$ solutions for $j \ge 2$---we obtain
+\begin{equation}\label{eq:L4}
+E_4(\Ucal_s) \;:=\; \int_0^1 |S_s(\theta)|^4\,d\theta \;\ll_\varepsilon\; X^{3s - S_0 + \varepsilon} \qquad (S_0 \in \{A, B, C\}).
+\end{equation}
+
+\begin{proposition}[$(3,3,3)$-H\"older, $(2,4,4)$-H\"older, and Bilinear Cross-Energy]\label{prop:fourier-base}
+For both signs $(\epsilon_1, \epsilon_2) \in \{(+1,-1),(-1,+1)\}$ and every $\varepsilon > 0$, the box exponent $D$ satisfies (up to $+O(\varepsilon)$):
+\begin{enumerate}
+\item \emph{($(3,3,3)$-H\"older, \cite[Proposition~3.1]{BBLT25}):} $6D \le 4(a+b+c) - A - B - C$.
+\item \emph{($(2,4,4)$-H\"older):} for every permutation $(t, r, s)$ of $(a, b, c)$ with power cores $(T_0, R_0, S_0)$,
+\[
+4D \;\le\; 2t + 3r + 3s - R_0 - S_0.
+\]
+\item \emph{(Bilinear cross-energy):} for every permutation $(t, r, s)$ of $(a, b, c)$,
+\[
+2D \;\le\; a + b + c + \max(r, s) - R_0.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By orthogonality of $e(\theta(u + \epsilon_1 v + \epsilon_2 w))$, $B_K \le \int_0^1 |S_a(\theta) S_b(\theta) S_c(\theta)|\,d\theta$. Part~(1) applies $(3,3,3)$-H\"older together with $\|S_s\|_3^3 \le \|S_s\|_2 \|S_s\|_4^2$ and~\eqref{eq:L4}. Part~(2) applies $(2,4,4)$-H\"older directly:
+\[
+B_K \;\le\; \|S_t\|_2 \|S_r\|_4 \|S_s\|_4 \;\ll_\varepsilon\; X^{\frac{1}{2}t + \frac{1}{4}(3r - R_0) + \frac{1}{4}(3s - S_0) + \varepsilon}.
+\]
+For~(3), Cauchy--Schwarz gives $B_K \le \|S_t\|_2 E(r, s)^{1/2}$, where $E(r, s) := \int_0^1 |S_r(\theta)|^2 |S_s(\theta)|^2\,d\theta = \#\{(r_1, r_2, s_1, s_2) \in \Ucal_r^2 \times \Ucal_s^2 : r_1 - r_2 = s_2 - s_1\}$. Pick $j \ge 2$ attaining $R_0 = \sum_{j \mid i} r_i$, and write each $r \in \Ucal_r$ uniquely as $r = v y^j$ with $y = \prod_{j \mid i} r_i^{i/j}$ ($|\Ycal_v| \le X^{R_0 + o(1)}$) and $v = r_{>K} \prod_{j \nmid i} r_i^i$ ($|\Vcal| \ll_\varepsilon X^{r - R_0 + \varepsilon}$). Applying Cauchy--Schwarz over $v \in \Vcal$ in $S_r(\theta) = \sum_{v \in \Vcal} S_{r,v}(\theta)$ yields
+\[
+E(r, s) \;\le\; |\Vcal| \cdot \#\bigl\{(v, y_1, y_2, s_1, s_2) : v(y_1^j - y_2^j) = s_2 - s_1\bigr\}.
+\]
+The diagonal ($s_1 = s_2$, $y_1 = y_2$) contributes $|\Vcal|\,|\Ucal_r|\,|\Ucal_s| \ll_\varepsilon X^{2r + s - R_0 + \varepsilon}$. On the off-diagonal ($s_1 \neq s_2$, at most $|\Ucal_s|^2 \ll_\varepsilon X^{2s+\varepsilon}$ choices), the nonzero integer $n = s_2 - s_1$ fixes $v \mid n$ in $\tau(|n|) \ll_\varepsilon X^\varepsilon$ ways, and $y_1^j - y_2^j = n/v \neq 0$ fixes $(y_1, y_2)$ in $O_\varepsilon(X^\varepsilon)$ ways (since $y_1 - y_2 \mid n/v$ and $y_2 \mapsto (y_2+h)^j - y_2^j$ is strictly monotone on $y_2 \ge 1$ for $h \neq 0, j \ge 2$). Multiplying by $|\Vcal|$ gives $X^{r+2s-R_0+\varepsilon}$. Combining both cases yields $E(r, s) \ll_\varepsilon X^{r+s+\max(r,s)-R_0+\varepsilon}$, and multiplying by $\|S_t\|_2 \ll_\varepsilon X^{t/2+\varepsilon}$ proves~(3).
+\end{proof}
+
+Since $b \ge c$ holds up to $O_K(1/\log X)$, the polytope partitions exhaustively into three linear ordering regions:
+\[
+\mathcal{R}_1 : a \ge b \ge c, \qquad \mathcal{R}_2 : b \ge a \ge c, \qquad \mathcal{R}_3 : b \ge c \ge a.
+\]
+On each region $\mathcal{R}_j$, the quantities $\max(a,b)$, $\max(a,c)$, $\max(b,c)$ are fixed linear coordinates, so the six inequalities of Proposition~\ref{prop:fourier-base}(3) become linear base inequalities with zero branching.
+
+\section{Congruence Lattices, Thin-Parallelogram \texorpdfstring{$\alpha$}{alpha}-Cancellation, and Surface/Thue Cuts}\label{sec:lattices}
+
+\subsection{CRT Root Bounds, Congruence Lattices, and Thin-Parallelogram Cancellation}
+
+\begin{lemma}[CRT Power-Root Count and Primitive $2$D Lattice Bound]\label{lem:crt-minkowski}
+Let $k \ge 1$ and $M \ge 1$ be integers, and let $a \in (\ZZ/M\ZZ)^\times$.
+\begin{enumerate}
+\item The congruence $x^k \equiv a \pmod M$ has at most $2 k^{\omega(M)} \ll_{k,\varepsilon} M^\varepsilon$ solutions $x \in (\ZZ/M\ZZ)^\times$.
+\item Let $\zeta \in (\ZZ/M\ZZ)^\times$ and define the determinant-$M$ lattice $\Lambda_\zeta := \{(x, y) \in \ZZ^2 : x \equiv \zeta y \pmod M\}$. For any nondegenerate parallelogram centered at the origin $\Pcal \subset \RR^2$ of area $\Vol(\Pcal)$, the number of primitive lattice vectors $(x, y) \in \Lambda_\zeta \cap \Pcal$ ($\gcd(x, y) = 1$) satisfies
+\[
+\#\bigl\{(x, y) \in \Lambda_\zeta \cap \Pcal : \gcd(x, y) = 1,\; x, y \ge 1\bigr\} \;\le\; 1 + \frac{25}{4}\cdot\frac{\Vol(\Pcal)}{M}.
+\]
+In particular, for a positive box $[1, U_1] \times [1, U_2]$ ($\Pcal = [-U_1, U_1]\times[-U_2, U_2]$, $\Vol(\Pcal) = 4 U_1 U_2$), the count is at most $1 + 25 U_1 U_2 / M$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) By the Chinese Remainder Theorem, $(\ZZ/M\ZZ)^\times \cong \prod_{p^e \parallel M} (\ZZ/p^e\ZZ)^\times$. For odd $p$, $(\ZZ/p^e\ZZ)^\times$ is cyclic, giving at most $\gcd(k, \varphi(p^e)) \le k$ solutions; for $p = 2$, $(\ZZ/2^e\ZZ)^\times$ is cyclic for $e \le 2$ ($\le k$ solutions) and isomorphic to $(\ZZ/2\ZZ) \times (\ZZ/2^{e-2}\ZZ)$ for $e \ge 3$ ($\le 2\gcd(k, 2^{e-2}) \le 2k$ solutions). Multiplying over $p^e \parallel M$ gives at most $2 k^{\omega(M)}$.
+
+(2) Map $\Pcal$ linearly onto $[-1, 1]^2$ by $T : \RR^2 \to \RR^2$ with $|\det T| = 4/\Vol(\Pcal)$. The image lattice $\Lambda' := T(\Lambda_\zeta)$ has $\det(\Lambda') = 4 M / \Vol(\Pcal)$. Let $0 < \lambda_1 \le \lambda_2$ be the successive minima of $\Lambda'$ with respect to $\|\cdot\|_\infty$; by Minkowski's second theorem in $\RR^2$, $\frac{1}{2}\det(\Lambda') \le \lambda_1 \lambda_2 \le \det(\Lambda')$, and $\lambda_1, \lambda_2$ are attained by a $\ZZ$-basis $(\mathbf{w}_1, \mathbf{w}_2)$ of $\Lambda'$.
+If $\lambda_1 > 1$, $\Lambda' \cap [-1,1]^2 = \{0\}$ (zero points). If $\lambda_1 \le 1 < \lambda_2$, every nonzero point of $\Lambda' \cap [-1,1]^2$ is a multiple of $\mathbf{w}_1$, leaving at most one primitive vector in the positive quadrant. If $\lambda_2 \le 1$, any $\mathbf{v} = c_1 \mathbf{w}_1 + c_2 \mathbf{w}_2 \in \Lambda' \cap [-1,1]^2$ satisfies $|c_1| = |\det(\mathbf{v}, \mathbf{w}_2)|/\det(\Lambda') \le 2\lambda_2/\det(\Lambda') \le 2/\lambda_1$ and similarly $|c_2| \le 2/\lambda_2$ by Cramer's rule; since $1/\lambda_i \ge 1$, the number of integer pairs $(c_1, c_2)$ is at most $(4/\lambda_1 + 1)(4/\lambda_2 + 1) \le 25/(\lambda_1\lambda_2) \le 50/\det(\Lambda') = \frac{25}{2}\Vol(\Pcal)/M$. Pairing $\mathbf{v}$ with $-\mathbf{v}$ halves this count on the positive quadrant, giving at most $\frac{25}{4}\Vol(\Pcal)/M$.
+\end{proof}
+
+\begin{proposition}[$k$-th Power Congruence Lattices with Thin-Parallelogram $\alpha$-Cancellation]\label{prop:a1}
+Let $t \in \{0, 1, 2\} \leftrightarrow \{a, b, c\}$ be the modulus side, $(r, s)$ the remaining two sides, $k \in \{1, \dots, K\}$, and choose subsets $I_r, I_s \subseteq \{i \in \{1, \dots, K\} : k \mid i\}$ and $I_t \subseteq \{1, \dots, K\}$ (when $k = 1$, this recovers the linear geometry-of-numbers bound~\cite[Proposition~4.1]{BBLT25} via Heath-Brown~\cite[Lemma~3]{HB84}). Put
+\[
+W_{\mathrm{out}} \;:=\; L - \sum_{i \in I_r} r_i - \sum_{i \in I_s} s_i - \sum_{l \in I_t} t_l.
+\]
+Then uniformly for both signs $(\epsilon_1, \epsilon_2)$ and every $\varepsilon > 0$ (including $t = a$ with no $\alpha$-penalty),
+\begin{equation}\label{eq:prop-a1}
+D \;\le\; \max\!\left\{W_{\mathrm{out}},\;\; W_{\mathrm{out}} - 1 + \sum_{i \in I_r} \frac{i}{k} r_i + \sum_{i \in I_s} \frac{i}{k} s_i + \sum_{l \in I_t} l\, t_l\right\} + O(\varepsilon).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The following lattice argument works for every $k\ge1$. At $k=1$ the modulus side may be chosen arbitrarily, since the right-hand side of~\eqref{eq:prop-a1} is then symmetric in the selected blocks. Freeze all coordinates outside $(I_r, I_s, I_t)$ (including the tails $u_{>K}, v_{>K}, w_{>K}$), contributing at most $O_\varepsilon(X^{W_{\mathrm{out}}+\varepsilon})$ choices by Lemma~\ref{lem:rankin-tail}. For a selected block on side $v$ write $C_{I,k}=2^{\sum_{i\in I}i/k}$. Throughout the lattice estimates we use its actual upper endpoint $C_{I,k} X^{\sum (i/k)v_i}$ when bounding coordinates. Such enlargements affect areas by constants depending only on $K$. Let $x_r := \prod_{i \in I_r} r_i^{i/k} \asymp_K U_r := X^{\sum_{I_r} (i/k) r_i}$, $x_s := \prod_{i \in I_s} s_i^{i/k} \asymp_K U_s := X^{\sum_{I_s} (i/k) s_i}$, and let $M_t := t_{>K}\prod_{l \notin I_t} t_l^l$ be the fixed modulus on side $t$. Since $u, v, w$ are pairwise coprime, $\gcd(x_r, x_s) = 1$, $\gcd(D_r D_s x_r x_s, M_t) = 1$, and $D_r x_r^k \pm D_s x_s^k \equiv 0 \pmod{M_t}$. By Lemma~\ref{lem:crt-minkowski}(1), $(x_r, x_s)$ lies in at most $2 k^{\omega(M_t)} \ll_{k,\varepsilon} X^\varepsilon$ determinant-$M_t$ lattices $\Lambda_\zeta$.
+
+\emph{Case 1: $t \in \{b, c\}$.} Here $M_t \asymp_K X^{1 - \sum_{I_t} l t_l}$. Applying Lemma~\ref{lem:crt-minkowski}(2) on the enclosing rectangle of side lengths $O_K(U_r),O_K(U_s)$ bounds the number of primitive pairs $(x_r, x_s)$ per $\Lambda_\zeta$ by $O(1 + U_r U_s / M_t)$; each pair fixes the remaining side-$t$ value and hence its unique factorization~\eqref{eq:k-decomp}. Summing over outer tuples yields~\eqref{eq:prop-a1}.
+
+\emph{Case 2: $t = a$ (Archimedean thin-parallelogram cancellation).} Here $M_a \asymp_K X^{\alpha - \sum_{I_a} l a_l}$, while $\{r, s\} = \{b, c\}$ satisfy $D_b x_b^k, D_c x_c^k \in (X/4, X]$ and $|D_c x_c^k - D_b x_b^k| = u \le 2 X^\alpha$. Put $\gamma := (D_b/D_c)^{1/k}$ and factor
+\[
+D_c x_c^k - D_b x_b^k \;=\; D_c^{1/k}(x_c - \gamma x_b)\sum_{j=0}^{k-1} (D_c x_c^k)^{j/k}(D_b x_b^k)^{(k-1-j)/k}.
+\]
+Each term of the sum is at least $(X/4)^{(k-1)/k}$, and $D_c^{1/k}>(X/4)^{1/k}/x_c$. Thus
+\[
+ |x_c-\gamma x_b|\le \frac{8 X^\alpha x_c}{kX}\ll_K X^{\alpha-1}U_c.
+\]
+Let $\Delta=C_K X^{\alpha-1}U_c$ with $C_K$ sufficiently large. All pairs lie in the origin-centered parallelogram $|x|\le C_K U_b$, $|y-\gamma x|\le \Delta$, of area $4 C_K U_b\Delta\ll_K U_b U_c X^{\alpha-1}$. By Lemma~\ref{lem:crt-minkowski}(2), the area-to-determinant ratio is
+\begin{equation}\label{eq:alpha-cancel}
+\frac{\Vol(\Pcal)}{M_a} \;\ll_K\; \frac{U_b U_c X^{\alpha - 1}}{X^{\alpha - \sum_{l \in I_a} l a_l}} \;=\; U_b U_c X^{\sum_{l \in I_a} l a_l - 1},
+\end{equation}
+in which $X^\alpha$ cancels identically. Summing over outer tuples proves~\eqref{eq:prop-a1} for $t = a$ as well.
+\end{proof}
+
+\begin{corollary}[Zero-Branching Congruence Cuts for $\lambda \le 1$]\label{cor:zero-branch}
+When $\lambda \le 1$, for every $k \in \{1, \dots, K\}$ and every permutation $(t, r, s)$ of $(a, b, c)$, we have the single linear inequality
+\[
+D \;\le\; a + b + c - r_k - s_k - t_1 + O(\varepsilon).
+\]
+\end{corollary}
+
+\begin{proof}
+Apply Proposition~\ref{prop:a1} with $I_r = \{k\}$, $I_s = \{k\}$, and $I_t = \{1\}$. The second branch of~\eqref{eq:prop-a1} evaluates to $L - 1$, whereas the first branch is $L - r_k - s_k - t_1$. Since $L \le \lambda \le 1$ and $r_k + s_k + t_1 \le a + b + c = L \le 1$, we have $L - 1 \le 0 \le L - r_k - s_k - t_1$, so the maximum is identically $L - r_k - s_k - t_1$.
+\end{proof}
+
+\subsection{Congruence-Lattice Surface and Thue Cuts}
+
+For $2 \le m \le 12$, define the exact rational thresholds $\theta_m, \rho_m \in \QQ$ by $\theta_2 := \frac{257}{625}$, $\theta_3 = \theta_4 := \frac{1}{3}$, $\theta_m := \frac{1}{4}$ ($m \ge 5$), and
+\begin{equation}\label{eq:rho-def}
+\rho_2 := \frac{442}{625},\qquad \rho_3 := \frac{577351}{10^6},\qquad \rho_4 := \frac{1}{2},\qquad \rho_m := \frac{\lceil 10^6 / \sqrt{m}\rceil}{2\cdot 10^6} + \frac{1}{4}\quad (5 \le m \le 12).
+\end{equation}
+Table~\ref{tab:rho} lists $\rho_m$ for $2 \le m \le 10$. Direct exact-rational quadratic verification (checked inside \texttt{verify\_abc\_certificate.py}) establishes for every $2 \le m \le 12$:
+\begin{align}
+&\frac{1}{m} + \frac{m-1}{m}\theta_m \;\le\; \rho_m, \qquad \frac{1}{\sqrt{m}} \;\le\; \rho_m, \label{eq:rho-cond1}\\
+&\max_{t \in [\theta_2, 1/2]} \left(\sqrt{\frac{t(1-t)}{2}} + \frac{1-t}{2}\right) \;\le\; \rho_2, \label{eq:rho-cond2a}\\
+&\max_{t \in [\theta_m, 1/2]} \left(\sqrt{\frac{t(1-t)}{m}} + \max\!\Bigl\{t(1-t),\, \frac{1-t}{m}\Bigr\}\right) \;\le\; \rho_m \qquad (m \ge 3). \label{eq:rho-cond2}
+\end{align}
+
+\begin{table}[ht]
+\centering
+\caption{Exact rational surface-determinant exponents $\rho_m$ and split points $\theta_m$ ($2 \le m \le 10$).}\label{tab:rho}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+$m$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & $10$ \\
+\midrule
+$\theta_m$ & $257/625$ & $1/3$ & $1/3$ & $1/4$ & $1/4$ & $1/4$ & $1/4$ & $1/4$ & $1/4$ \\
+$\rho_m$ & $\frac{442}{625}$ & $\frac{577351}{10^6}$ & $\frac{1}{2}$ & $\frac{473607}{10^6}$ & $\frac{908249}{2\cdot10^6}$ & $\frac{175593}{400000}$ & $\frac{426777}{10^6}$ & $\frac{416667}{10^6}$ & $\frac{408114}{10^6}$ \\
+Dec. & $0.707200$ & $0.577351$ & $0.500000$ & $0.473607$ & $0.454125$ & $0.438983$ & $0.426777$ & $0.416667$ & $0.408114$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}[Congruence-Lattice Surface and Thue Bound]\label{prop:a4}
+Let $(t, r, s)$ be a permutation of $(a, b, c)$, let integers $k, m \in \{2, \dots, K\}$, and choose subsets $I_r, I_s \subseteq \{i \in \{1, \dots, K\} : k \mid i\}$ and nonempty $I_t \subseteq \{l \in \{1, \dots, K\} : m \mid l\}$. Put
+\[
+W_{\mathrm{out}} := L - \sum_{i \in I_r} r_i - \sum_{i \in I_s} s_i - \sum_{l \in I_t} t_l, \qquad
+\Delta_{\mathrm{lat}} := \sum_{i \in I_r} \frac{i}{k} r_i + \sum_{i \in I_s} \frac{i}{k} s_i + \sum_{l \in I_t} l\, t_l - 1.
+\]
+Then uniformly for both signs $(\epsilon_1, \epsilon_2)$ and every $\varepsilon > 0$ (including $t = a$ via thin-parallelogram $\alpha$-cancellation),
+\begin{equation}\label{eq:prop-a4}
+D \;\le\; \max\!\bigl\{W_{\mathrm{out}},\;\; W_{\mathrm{out}} + \rho_m \Delta_{\mathrm{lat}}\bigr\} + O(\varepsilon).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Freeze all coordinates outside $(I_r, I_s, I_t)$ ($O_\varepsilon(X^{W_{\mathrm{out}}+\varepsilon})$ choices), obtaining
+\begin{equation}\label{eq:a4-raw}
+A x_r^k \pm C x_s^k \;=\; M_t x_1^m, \qquad x_1 := \prod_{l \in I_t} t_l^{l/m} \asymp_K B_1 := X^{\frac{1}{m}\sum_{I_t} l t_l},
+\end{equation}
+with $\gcd(A x_r, C x_s, M_t x_1) = 1$, $x_r \asymp_K U_r$, $x_s \asymp_K U_s$, and $M_t \asymp_K X^{\sigma_t - \sum_{I_t} l t_l}$. As in Proposition~\ref{prop:a1}, $(x_r, x_s)$ lies in at most $2 k^{\omega(M_t)} \ll_{k,\varepsilon} X^\varepsilon$ congruence lattices $\Lambda_\zeta \subset \ZZ^2$ of determinant $M_t$, restricted to the centrally symmetric convex parallelogram $\Pcal$ (taking $\Pcal = [-C_K U_r,C_K U_r]\times[-C_K U_s,C_K U_s]$ when $t \in \{b, c\}$, and the thin parallelogram of Proposition~\ref{prop:a1} when $t = a$). In both cases, by~\eqref{eq:alpha-cancel},
+\[
+\frac{\Vol(\Pcal)}{M_t} \;\ll_K\; X^{\Delta_{\mathrm{lat}}}.
+\]
+Enlarge $B_1$ by its fixed block factor so that $x_1\le B_1$ in all box estimates below. Let $(\mathbf{v}_1, \mathbf{v}_2)$ be a $\ZZ$-basis of $\Lambda_\zeta$ attaining the successive minima $0 < \lambda_1 \le \lambda_2$ with respect to $\Pcal$ (so $\det(\mathbf{v}_1, \mathbf{v}_2) = \pm M_t$). If $\lambda_2 > 1$, then as in Lemma~\ref{lem:crt-minkowski}(2) there is at most $1$ primitive point $(x_r, x_s) \in \Lambda_\zeta \cap \Pcal$ in the positive quadrant, contributing $\ll_\varepsilon X^{W_{\mathrm{out}}+\varepsilon}$. Assume henceforth $\lambda_1 \le \lambda_2 \le 1$, so $\mathbf{v}_1, \mathbf{v}_2 \in \Pcal$ (whence $|v_{ij}| \ll X$). Writing $(x_r, x_s) = u_1 \mathbf{v}_1 + u_2 \mathbf{v}_2$ with $\gcd(u_1, u_2) = 1$ and relabeling so $U_1 \le U_2$, Cramer's rule gives $|u_1| \le U_1$, $|u_2| \le U_2$ with
+\[
+P \;:=\; U_1 U_2 \;\ll\; \frac{\Vol(\Pcal)}{M_t} \;\ll_K\; X^{\Delta_{\mathrm{lat}}}.
+\]
+Substituting into~\eqref{eq:a4-raw} yields the integral equation
+\begin{equation}\label{eq:a4-surface}
+F_k(u_1, u_2) \;:=\; \frac{A(v_{11} u_1 + v_{21} u_2)^k \pm C(v_{12} u_1 + v_{22} u_2)^k}{M_t} \;=\; x_1^m,
+\end{equation}
+where $F_k$ has integral coefficients: the two coordinate linear forms are proportional modulo $M_t$ with ratio $\zeta$, and $A\zeta^k\pm C\equiv0\pmod{M_t}$, identically in $u_1,u_2$. It is homogeneous of degree $k$ with $\log\|F_k\| \ll_k \log X$. Since $A C \neq 0$ and $\det(v_{ij}) = \pm M_t \neq 0$, the binary form $F_k(u_1, u_2)$ splits over $\overline{\QQ}$ into $k$ pairwise non-proportional linear forms, hence is squarefree over $\overline{\QQ}[u_1, u_2]$ for both signs $\pm$. Consequently $f(u_1, u_2, x_1) := F_k(u_1, u_2) - x_1^m$ is absolutely irreducible. When $P>1$ and $U_1\ge1$, write $U_1 = P^t$, $U_2 = P^{1-t}$ with $t \in [0, 1/2]$, and fix $\varepsilon_1 \in (0, \varepsilon/8)$.
+
+\emph{Case 1: $P < X^{4\varepsilon_1}$ or $U_1 < 1$.} Either the entire box has $O(X^{4\varepsilon_1})$ lattice points, or $u_1 = 0$ is forced and $\gcd(u_1, u_2) = 1$ leaves $|u_2| = 1$ ($O(1)$ points). Both give $\ll_\varepsilon X^{W_{\mathrm{out}} + \varepsilon}$.
+
+\emph{Case 2: $B_1 < X^{\varepsilon_1}$.} Fix $1\le x_1\le B_1$ in $O(X^{\varepsilon_1})$ ways. For fixed $x_1 \neq 0$, $F_k(u_1, u_2) = x_1^m$ is a non-degenerate binary form equation of degree $k \ge 2$ with squarefree $F_k$:
+\begin{itemize}
+\item For $k=2$ we use the following uniform quadratic estimate, also used in Proposition~\ref{prop:a6c}. Let $Q(x,y)=a x^2+bxy+cy^2=n\ne0$, with nonzero discriminant $\Delta=b^2-4ac$ and polynomially bounded coefficients, coordinates and right-hand side in $X$. An integral change among $x,y,x+y$ as basis directions ensures $a\ne0$. Completing the square gives $(2ax+by)^2-\Delta y^2=4an$. A square discriminant gives a divisor count. Otherwise the algebraic integer $z=2ax+by+y\sqrt\Delta$ has norm $4an$ in the quadratic field. There are at most $\tau(|4an|)^2$ possible integral ideals $(z)$ by prime ideal factorization. Generators of each differ by units. In an imaginary quadratic field there are at most six units. In a real quadratic field both embeddings have absolute values between $X^{-O(1)}$ and $X^{O(1)}$, so there are $O(\log(2X))$ possible unit multiples (the fundamental unit is at least $(1+\sqrt5)/2$). Each $z$ determines $(x,y)$, giving $O_\varepsilon(X^\varepsilon)$ solutions uniformly.
+\item if $k \ge 3$, factor $F_k = \prod_{i=1}^r G_i$ into pairwise coprime irreducible forms over $\ZZ[u_1, u_2]$. For each divisor tuple $G_i(u_1, u_2) = m_i$ with $\prod m_i = x_1^m$ ($\le (2\tau(x_1^m))^r \ll_{k,\varepsilon} X^\varepsilon$ tuples), if some $\deg G_i \ge 3$ then Bombieri--Schmidt~\cite[Theorem~1]{BS87} gives $O((\deg G_i)^{1 + \omega(|m_i|)}) \ll_{k,\varepsilon} X^\varepsilon$ primitive solutions; otherwise all $\deg G_i \le 2$ and $\sum \deg G_i = k \ge 3$ yields two coprime factors $G_1 - m_1 = G_2 - m_2 = 0$ whose leading homogeneous parts are coprime, hence with at most $4$ common points by B\'ezout's theorem.
+\end{itemize}
+Summing over $1\le x_1\le B_1$ gives $\ll_\varepsilon X^{\varepsilon_1 + \varepsilon}$ points per lattice $\Lambda_\zeta$, hence $\ll_\varepsilon X^{W_{\mathrm{out}} + O(\varepsilon)}$ total; rescale the initial $\varepsilon$ to obtain the stated loss.
+
+\emph{Case 3: Unbalanced regime ($t \le \theta_m$, $U_1 \ge 1$, $B_1 \ge X^{\varepsilon_1}$).} Points with $u_1 = 0$ satisfy $|u_2| = 1$ ($O(1)$ points). For each of the $O(U_1) = O(P^t)$ choices of $u_1 \neq 0$, write $\ell_1(u_2) := v_{11} u_1 + v_{21} u_2$ and $\ell_2(u_2) := v_{12} u_1 + v_{22} u_2$. Their Wronskian is $u_1\det(v_{ij}) = \pm u_1 M_t \neq 0$, so $F_k(u_1, u_2)$ and $\partial_{u_2} F_k(u_1, u_2)$ cannot share a root; hence $F_k(u_1, u_2)$ is squarefree of degree $\ge \max(1, k-1) \ge 1$ in $u_2$ (note that for $k = 2$ with sign $-$ and $AC = \square$, the $u_2^2$ term can cancel, leaving a nonzero linear polynomial since $\ell_1, \ell_2$ are not both constant). By Capelli's theorem, $x_1^m - F_k(u_1, u_2)$ is absolutely irreducible in $\overline{\QQ}[u_2, x_1]$. Applying the lopsided affine curve bound~\cite[Theorem~2.2]{CD23} on $[-U_2, U_2] \times [-B_1, B_1]$ with monomial weight $T \ge B_1^m$ yields
+\[
+\ll_{k,m,\varepsilon} X^\varepsilon \exp\!\left(\frac{\log U_2 \cdot \log B_1}{\log T}\right) \;\le\; X^\varepsilon U_2^{1/m} \;=\; X^\varepsilon P^{(1-t)/m}.
+\]
+Summing over $u_1$ gives $\ll_\varepsilon X^\varepsilon P^{t + (1-t)/m} = X^\varepsilon P^{\frac{1}{m} + \frac{m-1}{m} t} \le X^\varepsilon P^{\rho_m}$ by~\eqref{eq:rho-cond1}.
+
+\emph{Case 4: Balanced regime ($t \in [\theta_m, 1/2]$, $P \ge X^{4\varepsilon_1}$, $B_1 \ge X^{\varepsilon_1}$).} Here $\min(U_1, U_2, B_1) \ge X^{\varepsilon_1}$, so $\log\max(U_1, U_2, B_1) / \log\min(U_1, U_2, B_1) \ll_K 1/\varepsilon_1 = O_\varepsilon(1)$. Every point on $f = 0$ with $x_1 \neq 0$ is nonsingular since $\partial_{x_1} f = -m x_1^{m-1} \neq 0$. Under lexicographic order prioritizing $x_1$, the leading monomial weight is $T_{\mathbf{m}} = B_1^m$. Applying Browning--Verzobio~\cite[Theorem~1.1]{BV25} with $q=1$ and, for example, the nonconstant side polynomial $g=1+u_2$ covers all solutions in $[-U_1, U_1]\times[-U_2, U_2]\times[-B_1, B_1]$ by $J \ll_{k,m,\varepsilon} X^\varepsilon K$ auxiliary curves $\mathcal{C}_j$ ($f = f_j = 0$) of degree $O_\varepsilon(1)$ together with $O_{k,m,\varepsilon}(X^\varepsilon K^2)$ isolated points, where $\log B_1$ cancels cleanly:
+\[
+K \;=\; \exp\!\left(\sqrt{\frac{\log U_1 \cdot \log U_2 \cdot \log B_1}{\log(B_1^m)}}\right) \;=\; \exp\!\left(\sqrt{\frac{\log U_1 \cdot \log U_2}{m}}\right) \;=\; P^{\sqrt{t(1-t)/m}}.
+\]
+By AM--GM ($t(1-t) \le 1/4$) and~\eqref{eq:rho-cond1}, the isolated points contribute $K^2 \le P^{1/\sqrt{m}} \le P^{\rho_m}$.
+
+It remains to bound the integer points on each irreducible component $\mathcal{C}_j$ of degree $O_\varepsilon(1)$. Let $C(u_1, u_2) = 0$ be the irreducible polynomial over $\QQ$ defining the projection $\pi_{u_1, u_2}(\mathcal{C}_j) \subset \AAaff^2_{u_1, u_2}$. If $C$ is not absolutely irreducible over $\overline{\QQ}$, then every rational point lies in the intersection of two distinct $\mathrm{Gal}(\overline{\QQ}/\QQ)$-conjugate components, giving $O_\varepsilon(1)$ points by B\'ezout's theorem. Assume $C$ is absolutely irreducible of degree $D_0 = O_\varepsilon(1)$.
+\begin{itemize}
+\item \emph{Subcase 4a ($m = 2$):} If $D_0 \ge 2$, Bombieri--Pila~\cite[Theorem~5]{BP89} on $[-U_2, U_2]^2$ yields $\ll_\varepsilon X^\varepsilon U_2^{1/D_0} \le X^\varepsilon P^{(1-t)/2}$ points. If $D_0 = 1$, then $C$ is a line $\alpha u_1 + \beta u_2 = \gamma$. If $\gamma = 0$, $\gcd(u_1, u_2) = 1$ gives at most $2$ points; if $\gamma \neq 0$, parametrizing the line by a single variable $z$ ($|z| \le U_2$) reduces~\eqref{eq:a4-surface} to $x_1^2 = G(z)$ where the restricted linear forms $\ell_1(z), \ell_2(z)$ have Wronskian proportional to $\gamma\det(v_{ij}) \neq 0$, so $G(z)$ is squarefree of degree $\ge 1$, $x_1^2 - G(z)$ is absolutely irreducible, and~\cite[Theorem~2.2]{CD23} with $T \ge B_1^2$ gives $\ll_\varepsilon X^\varepsilon U_2^{1/2} = X^\varepsilon P^{(1-t)/2}$. Thus $K$ curves contribute $\ll_\varepsilon X^\varepsilon P^{\sqrt{t(1-t)/2} + (1-t)/2} \le X^\varepsilon P^{\rho_2}$ by~\eqref{eq:rho-cond2a}.
+\item \emph{Subcase 4b ($m \ge 3$):} We bound every curve $\mathcal{C}_j$ by $\ll_\varepsilon X^\varepsilon P^{\max(t(1-t),\, (1-t)/m)}$:
+  \begin{enumerate}
+  \item \emph{Lines ($D_0 = 1$):} By the exact same Wronskian check as Subcase 4a, $G(z)$ is squarefree of degree $\ge 1$, so $x_1^m - G(z)$ is absolutely irreducible by Capelli's theorem and~\cite[Theorem~2.2]{CD23} yields $\ll_\varepsilon X^\varepsilon U_2^{1/m} = X^\varepsilon P^{(1-t)/m}$ (and $P^{t/m} \le P^{t(1-t)}$ on horizontal lines $u_2 = c_0$).
+  \item \emph{Curves with a monomial $u_2^{e_2}$ ($e_2 \ge 2$) or mixed monomial $u_1^{e_1} u_2^{e_2}$ ($e_1, e_2 \ge 1$):} On $[-U_1, U_1]\times[-U_2, U_2]$ with $U_1 \le U_2$, the monomial weight of $C$ satisfies $T \ge \min(U_2^2, U_1 U_2) = U_1 U_2$, so~\cite[Theorem~2.2]{CD23} gives $\ll_\varepsilon X^\varepsilon \exp(\frac{\log U_1 \log U_2}{\log(U_1 U_2)}) = X^\varepsilon P^{t(1-t)}$.
+  \item \emph{Graph curves $c_0 u_2 = P_0(u_1)$ ($c_0 \neq 0$, $D_0 = \deg P_0 \ge 2$):} Put $G(u_1) := F_k(u_1, P_0(u_1)/c_0)$, and let $d \mid m$ be the largest divisor with $G = H^d$ in $\overline{\QQ}[u_1]$.
+    \begin{itemize}
+    \item If $d < m$, put $e := m/d \ge 2$. Over $\overline{\QQ}[u_1, x_1]$, $x_1^m - G(u_1) = \prod_{r=0}^{d-1}(x_1^e - \zeta_d^r H(u_1))$, and every factor is irreducible by Capelli's criterion (any factorization would force $H$ to be a $p$-th power for a prime $p \mid e$, or $-4 K^4$ when $4 \mid e$, contradicting maximality of $d$). Any factor not defined over $\QQ$ meets a distinct Galois conjugate in $O_\varepsilon(1)$ points by B\'ezout's theorem, while any $\QQ$-rational factor has $x_1$-degree $e \ge 2$, giving $\ll_\varepsilon X^\varepsilon U_1^{1/e} \le X^\varepsilon U_1^{1/2} = X^\varepsilon P^{t/2} \le X^\varepsilon P^{t(1-t)}$ via~\cite[Theorem~2.2]{CD23} (since $t \le 1/2 \implies 1-t \ge 1/2$).
+    \item If $d = m$ ($G = H^m$), write $\ell_i(u_1) := c_0 v_{1i} u_1 + v_{2i} P_0(u_1)$ ($i=1,2$). Since $\det(v_{ij}) \neq 0$, $\gcd(\ell_1, \ell_2) = u_1^s$ with $s \in \{0, 1\}$. Put $\tilde{\ell}_i := \ell_i / u_1^s$, so $\gcd(\tilde{\ell}_1, \tilde{\ell}_2) = 1$, $\max(\deg\tilde{\ell}_1, \deg\tilde{\ell}_2) = D_0 - s \ge 1$, and $A\tilde{\ell}_1^k \pm C\tilde{\ell}_2^k = u_1^{r_0} M_t c_0^k \widetilde{H}^m$ with $r_0 \ge 0$ and $m \mid (ks + r_0)$.
+      If $k \ge 3$, applying the Mason--Stothers theorem~\cite{Sto81,Mas84} to the coprime triple $(A\tilde{\ell}_1^k, \pm C\tilde{\ell}_2^k, -u_1^{r_0} M_t c_0^k \widetilde{H}^m)$ gives
+      \[
+      k(D_0 - s) \;\le\; 2(D_0 - s) + \mathbf{1}_{r_0 > 0} + \frac{k(D_0 - s) - r_0}{m} - 1,
+      \]
+      whence $\bigl(k(1 - 1/m) - 2\bigr)(D_0 - s) \le -1$ (if $r_0 = 0$) or $\le -r_0/m < 0$ (if $r_0 \ge 1$), impossible since $k(1 - 1/m) \ge 3 \cdot \frac{2}{3} = 2$.
+      If $k = 2$, factor $A\tilde{\ell}_1^2 \pm C\tilde{\ell}_2^2 = L_1(u_1) L_2(u_1)$ over $\overline{\QQ}[u_1]$ with $\gcd(L_1, L_2) = 1$ and $u_1 \nmid L_1$; then $L_1$ is a scalar $m$-th power. If $\deg L_1 \ge 1$, then $D_0 \ge s + \deg L_1 \ge m$, so~\cite[Theorem~2.2]{CD23} on $c_0 u_2 - P_0(u_1) = 0$ (with $T \ge \max(U_2, U_1^{D_0})$) gives $\ll_\varepsilon X^\varepsilon \min(U_1, U_2^{1/D_0}) \le X^\varepsilon P^{(1-t)/m}$. If $\deg L_1 = 0$, then since $D_0 \ge 2 > s$, the $u_1^{D_0}$-coefficient of $\sqrt{A}\ell_1 + \sqrt{\mp C}\ell_2$ vanishes, forcing $(\sqrt{A}v_{21} + \sqrt{\mp C}v_{22})\lc(P_0) = 0$, hence $A v_{21}^2 \pm C v_{22}^2 = 0$; therefore $u_1 \mid F_2(u_1, u_2)$ in $\ZZ[u_1, u_2]$, i.e., $F_2(u_1, u_2) = u_1(\lambda_1 u_1 + \lambda_2 u_2)$ with $\lambda_2 \in \ZZ \setminus \{0\}$ (as $F_2$ is squarefree) and $|\lambda_2| \ll X^{O(1)}$. By $\gcd(u_1, u_2) = 1$, every prime $p \mid u_1$ with $m \nmid v_p(u_1)$ divides $\lambda_2$, so $u_1 = s_0 y_1^m$ with at most $2 m^{\omega(|\lambda_2|)} \ll_\varepsilon X^\varepsilon$ choices for $s_0$ and $O(U_1^{1/m})$ choices for $y_1$; each $u_1$ fixes $u_2 = P_0(u_1)/c_0$ and $x_1$ up to sign, giving $\ll_\varepsilon X^\varepsilon U_1^{1/m} = X^\varepsilon P^{t/m} \le X^\varepsilon P^{t(1-t)}$.
+    \end{itemize}
+  \end{enumerate}
+  Multiplying by $K = P^{\sqrt{t(1-t)/m}}$ gives $\ll_\varepsilon X^\varepsilon P^{\rho_m}$ by~\eqref{eq:rho-cond2}.
+\end{itemize}
+Summing over outer tuples completes the proof of~\eqref{eq:prop-a4}.
+\end{proof}
+
+\begin{remark}
+In the archived certificates, legacy cuts with $k = 2$ and $t \neq c$ include a third optional branch $D \le r + s - \frac{1}{2}\sum_{i\text{ odd}}(r_i + s_i)$. Since~\eqref{eq:prop-a4} already holds unconditionally with $2$ branches for all $(k, m, t)$ and both signs, any $3$-branch disjunction containing those two branches is a fortiori valid.
+\end{remark}
+
+\subsection{Pell/Thue Bilinear Cross-Energy}
+
+\begin{proposition}[Pell/Thue Cross-Energy Cut]\label{prop:a6c}
+For any permutation $(t, r, s)$ of $(a, b, c)$ and either side $\mathrm{dom} \in \{r, s\}$ with power-core exponent $R_{0,\mathrm{dom}} \in \{R_0, S_0\}$,
+\[
+2D \;\le\; t + \max\!\bigl\{r + s,\;\; 2(r + s) - 2 R_{0,\mathrm{dom}}\bigr\} + O(\varepsilon).
+\]
+\end{proposition}
+
+\begin{proof}
+Without loss of generality take $\mathrm{dom} = r$, and let $j \ge 2$ attain $R_0 = \sum_{j \mid i} r_i$. As in Proposition~\ref{prop:fourier-base}(3), $B_K \le \|S_t\|_2 E(r, s)^{1/2} \ll_\varepsilon X^{t/2+\varepsilon} E(r, s)^{1/2}$. The diagonal ($r_1 = r_2, s_1 = s_2$) contributes $|\Ucal_r||\Ucal_s| \ll_\varepsilon X^{r+s+\varepsilon}$ to $E(r, s)$. On the off-diagonal ($r_1 - r_2 = s_2 - s_1 = N \neq 0$), fix $(s_1, s_2)$ ($O_\varepsilon(X^{2s+\varepsilon})$ choices) and the non-$j$-power cores $(v_1, v_2)$ in $r_1 = v_1 y_1^j$, $r_2 = v_2 y_2^j$ ($O_\varepsilon(X^{2(r - R_0) + \varepsilon})$ choices). Then $(y_1, y_2) \in [1, X^{1/j}]^2$ solves $v_1 y_1^j - v_2 y_2^j = N \neq 0$:
+\begin{itemize}
+\item if $j = 2$, $v_1 y_1^2 - v_2 y_2^2 = N \neq 0$ has $O_\varepsilon(X^\varepsilon)$ integer solutions in $[1, X^{1/2}]^2$ by the uniform quadratic estimate in Case~2 of Proposition~\ref{prop:a4};
+\item if $j \ge 3$, extracting $g = \gcd(y_1, y_2)$ ($g^j \mid N$, $\le \tau(|N|)$ choices) reduces to primitive solutions of $v_1 \tilde{y}_1^j - v_2 \tilde{y}_2^j = N/g^j \neq 0$, which has $O_{j,\varepsilon}(X^\varepsilon)$ solutions by Bombieri--Schmidt~\cite[Theorem~1]{BS87} and B\'ezout's theorem exactly as in Case~2 of Proposition~\ref{prop:a4}.
+\end{itemize}
+Thus $E(r, s) \ll_\varepsilon X^{\max(r+s,\; 2r+2s-2R_0) + \varepsilon}$, and multiplying by $X^{t/2}$ proves the proposition.
+\end{proof}
+
+\section{Modular Parseval Congruence Energy, Tail Moduli, and \texorpdfstring{$g$}{g}-Split Lattices}\label{sec:parseval}
+
+Proposition~\ref{prop:a1} requires both non-modulus sides $r, s$ to share the \emph{same} power exponent $k$. To decouple sides $r$ and $s$ cleanly when they carry incompatible prime-power blocks, we pass to congruence energy modulo a divisor $q$ of the third side $t$.
+
+Fix a modulus side $t \in \{0, 1, 2\} \leftrightarrow \{a, b, c\}$, let $(r, s)$ be the remaining two sides, and choose any nonempty subset $I_q \subseteq \{0, 1, \dots, K\}$, where index $i = 0$ denotes the $(K+1)$-full tail factor $t_{>K}$. Define the modulus family
+\[
+\Qcal \;:=\; \left\{q = t_{>K}^{\mathbf{1}_{0 \in I_q}} \prod_{\substack{i \in I_q \\ i \ge 1}} t_i^i\right\},
+\]
+whose cardinality and dyadic size satisfy, by~\eqref{eq:tail-card-size},
+\begin{equation}\label{eq:q-weight-size}
+|\Qcal| \;\ll_\varepsilon\; X^{q_{\mathrm{w}} + \varepsilon}, \qquad q \;\asymp_K\; M_q := X^{q_{\mathrm{sz}}},
+\end{equation}
+where
+\begin{align*}
+q_{\mathrm{w}} &:= \mathbf{1}_{0 \in I_q}\Bigl(t - \sum_{j=1}^K t_j\Bigr) + \sum_{\substack{i \in I_q \\ i \ge 1}} t_i, &
+q_{\mathrm{sz}} &:= \mathbf{1}_{0 \in I_q}\Bigl(\sigma_t - \sum_{j=1}^K j t_j\Bigr) + \sum_{\substack{i \in I_q \\ i \ge 1}} i\, t_i.
+\end{align*}
+Notice that Proposition~\ref{prop:base-anatomic}(2) guarantees $q_{\mathrm{w}} \ge 0$ and $(K+1)(t - \sum_{j=1}^K t_j) \le \sigma_t - \sum_{j=1}^K j t_j$, so including $0 \in I_q$ adds a strictly nonnegative weight and size. For any integer $j_q \in \{2, \dots, K\}$ dividing at least one $i \in I_q \setminus \{0\}$, define the $j_q$-power sub-weight $Q_0^{(j_q)} := \sum_{i \in I_q,\, i \ge 1,\, j_q \mid i} t_i$.
+
+\subsection{Windowed Modular Parseval Decoupling}
+
+Every triple $(u, v, w)$ in~\eqref{eq:signed-abc} with $q \mid t$ satisfies $\gcd(rs, q) = 1$ and $r \equiv \sigma s \pmod q$ for a fixed sign $\sigma \in \{+1, -1\}$.
+\begin{itemize}
+\item When $t \neq a$, set a single window $J_0 := [1, 2X]$.
+\item When $t = a$ (so $\{r, s\} = \{b, c\} \subset (X/4, X]$ and $|r - s| = u \le A_{\max} := \lfloor 2 X^\alpha \rfloor$), cover $[X/4, 2X]$ by overlapping windows $J_\nu := [X/4 + \nu A_{\max},\; X/4 + (\nu + 2) A_{\max}]$ ($\nu \ge 0$). Every solution pair $(r, s)$ lies in at least one common window $J_\nu$, while every integer $n \in [X/4, 2X]$ belongs to \emph{at most $3$ windows} $J_\nu$.
+\end{itemize}
+Writing $S_{u, q, \nu}(\theta) := \sum_{n \in \Ucal_u \cap J_\nu,\, \gcd(n,q)=1} e(\theta n)$, discrete orthogonality modulo $q$ and Cauchy--Schwarz over $(\nu, q, h)$ yield (uniformly for $\sigma = \pm 1$, since $h \mapsto -\sigma h \pmod q$ is a bijection on $\ZZ/q\ZZ$)
+\begin{equation}\label{eq:mod-parseval}
+B_K \;\ll_\varepsilon\; X^\varepsilon \sum_\nu \sum_{q \in \Qcal} \frac{1}{q}\sum_{h=0}^{q-1} S_{r,q,\nu}(h/q)\, S_{s,q,\nu}(-\sigma h/q) \;\le\; X^\varepsilon \Wtil_{\mathrm{win}}(\Ucal_r; \Qcal)^{1/2}\, \Wtil_{\mathrm{win}}(\Ucal_s; \Qcal)^{1/2},
+\end{equation}
+where for $u \in \{r, s\}$,
+\[
+\Wtil_{\mathrm{win}}(\Ucal_u; \Qcal) \;:=\; \sum_\nu \sum_{q \in \Qcal} \#\bigl\{(u_1, u_2) \in (\Ucal_u \cap J_\nu)^2 : \gcd(u_1 u_2, q) = 1,\; u_1 \equiv u_2 \pmod q\bigr\}.
+\]
+In particular,
+\begin{equation}\label{eq:2D-decouple}
+2D \;\le\; \log_X \Wtil_{\mathrm{win}}(\Ucal_r; \Qcal) + \log_X \Wtil_{\mathrm{win}}(\Ucal_s; \Qcal) + O(\varepsilon),
+\end{equation}
+and because each pair $(u_1, u_2)$ lies in at most $3$ windows, $\Wtil_{\mathrm{win}}(\Ucal_u; \Qcal) \le 3\,\Wtil(\Ucal_u; \Qcal)$, where $\Wtil(\Ucal_u; \Qcal)$ is the unwindowed congruence energy. Thus any windowed bound on side $r$ can be freely cross-paired with any windowed or unwindowed bound on side $s$ inside~\eqref{eq:2D-decouple}.
+
+Set $\sigma_{\mathrm{eff}}(u, t) := \alpha$ if $u = a$ or $t = a$, and $\sigma_{\mathrm{eff}}(u, t) := 1$ otherwise. Every off-diagonal pair ($u_1 \neq u_2$) counted by $\Wtil_{\mathrm{win}}(\Ucal_u; \Qcal)$ satisfies $u_1 - u_2 = m q$ with $1 \le |m| \le M_u := C_K X^{\sigma_{\mathrm{eff}}(u,t) - q_{\mathrm{sz}}}$. Define
+\[
+t_{\mathrm{diag}} := q_{\mathrm{w}} + u, \qquad N_m := q_{\mathrm{w}} + \sigma_{\mathrm{eff}}(u, t) - q_{\mathrm{sz}}.
+\]
+The diagonal ($u_1 = u_2$) always contributes at most $3 |\Qcal||\Ucal_u| \ll_\varepsilon X^{t_{\mathrm{diag}} + \varepsilon}$. Moreover, if $M_u < 1$ (which holds whenever $q_{\mathrm{sz}} > \sigma_{\mathrm{eff}}(u,t) + \delta$), there are zero off-diagonal pairs and $\Wtil_{\mathrm{win}}(\Ucal_u; \Qcal) \ll_\varepsilon X^{t_{\mathrm{diag}}+\varepsilon}$.
+
+\subsection{Additive Modular Parseval and \texorpdfstring{$k$}{k}-th Power Lattice Modes}
+
+\begin{proposition}[Additive Congruence-Energy Modes \texttt{A}, \texttt{B}, \texttt{LH}, \texttt{LM}]\label{prop:a8-add}
+Fix $t \in \{a,b,c\}$, nonempty $I_q \subseteq \{0, 1, \dots, K\}$, and $u \in \{r, s\}$ with power core $U_0 \in \{A, B, C\}$. For any $k \in \{1, \dots, K\}$ and nonempty $I_k \subseteq \{i \in \{1, \dots, K\} : k \mid i\}$, set $w_k := \sum_{i \in I_k} u_i$, $h_k := \sum_{i \in I_k} \frac{i}{k} u_i$, $A_{\mathrm{lat}} := q_{\mathrm{w}} + 2(u - w_k)$, and $t_{\mathrm{lat}} := A_{\mathrm{lat}} + 2 h_k - q_{\mathrm{sz}}$. Then unconditionally (up to $+O(\varepsilon)$):
+\begin{enumerate}
+\item \emph{(Mode \texttt{A}, divisor bound):} $\log_X \Wtil_{\mathrm{win}}(\Ucal_u; \Qcal) \le \max(t_{\mathrm{diag}},\; 2u)$.
+\item \emph{(Mode \texttt{B}, $L^2$ Parseval + $E_4$):} $\log_X \Wtil_{\mathrm{win}}(\Ucal_u; \Qcal) \le \max\bigl(t_{\mathrm{diag}},\; \frac{3}{2}u - \frac{1}{2}U_0 + \frac{1}{2}N_m\bigr)$.
+\item \emph{(Mode \texttt{LM}, windowed $k$-th power congruence lattice):}
+\[
+\log_X \Wtil_{\mathrm{win}}(\Ucal_u; \Qcal) \;\le\; \max\!\left(t_{\mathrm{diag}},\;\; A_{\mathrm{lat}} + \frac{\sigma_{\mathrm{eff}}(u,t) - q_{\mathrm{sz}}}{k},\;\; t_{\mathrm{lat}}\right).
+\]
+\item \emph{(Mode \texttt{LH}, unwindowed $2$-term $k$-th power congruence lattice):}
+\[
+\log_X \Wtil_{\mathrm{win}}(\Ucal_u; \Qcal) \;\le\; \max\!\bigl(A_{\mathrm{lat}} + h_k,\;\; t_{\mathrm{lat}}\bigr).
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We may assume $M_u \ge 1$ (else off-diagonal $= 0$ and $t_{\mathrm{diag}}$ suffices; for \texttt{LH}, $A_{\mathrm{lat}} + h_k - t_{\mathrm{diag}} = (u - w_k) + (h_k - w_k) \ge 0$ identically since $w_k \le u$ and $i/k \ge 1$).
+
+(1) Fixing any off-diagonal pair $u_1 \neq u_2 \in \Ucal_u$ ($O_\varepsilon(X^{2u+\varepsilon})$ choices), $q \mid (u_1 - u_2) \neq 0$ leaves at most $\tau(|u_1 - u_2|) \ll_\varepsilon X^\varepsilon$ values of $q$ (and each value of $q$ fixes its pairwise coprime coordinates $(t_i)_{i \in I_q}$ uniquely).
+
+(2) Define $F(\theta) := \sum_\nu |S_{u,\nu}(\theta)|^2 \ge 0$ and $S_{\mathrm{mod}}(\theta) := \sum_{q \in \Qcal}\sum_{1 \le |m| \le M_u} e(\theta m q)$. Since each integer lies in at most $3$ windows $J_\nu$, every quadruple $(u_1, u_2, u_3, u_4)$ lies in at most $9$ window pairs $(J_{\nu_1}, J_{\nu_2})$, so $\|F\|_2^2 = \int_0^1 F(\theta)^2\,d\theta \le 9 E_4(\Ucal_u) \ll_\varepsilon X^{3u - U_0 + \varepsilon}$ by~\eqref{eq:L4}. Meanwhile, $\|S_{\mathrm{mod}}\|_2^2 = \#\{(m_1, q_1, m_2, q_2) : m_1 q_1 = m_2 q_2 \neq 0\} \ll_\varepsilon X^{N_m + \varepsilon}$ by the divisor bound. Cauchy--Schwarz gives $\Wtil_{\mathrm{win, off}} \le \int_0^1 F(\theta) S_{\mathrm{mod}}(\theta)\,d\theta \le \|F\|_2 \|S_{\mathrm{mod}}\|_2 \ll_\varepsilon X^{\frac{3}{2}u - \frac{1}{2}U_0 + \frac{1}{2}N_m + \varepsilon}$.
+
+(3)--(4) Write each $n \in \Ucal_u$ uniquely as $n = v x^k$ with $x := \prod_{i \in I_k} u_i^{i/k} \asymp_K X_k := X^{h_k}$ and $v := u_{>K}\prod_{i \notin I_k} u_i^i$ ($|\Vcal| \ll_\varepsilon X^{u - w_k + \varepsilon}$). For an off-diagonal pair $(v_1 x_1^k, v_2 x_2^k)$ counted by $\Wtil_{\mathrm{win, off}}(\Ucal_u; \Qcal)$, set $g := \gcd(x_1, x_2)$. Since $g \mid x_1 \mid u_1$ and $\gcd(u_1, q) = 1$, we have $\gcd(g, q) = 1$ and $q g^k \mid (u_1 - u_2) \neq 0$, whence
+\[
+1 \;\le\; g \;\le\; G_{\max} \;:=\; \min\!\bigl(C_K X_k,\; M_u^{1/k}\bigr).
+\]
+Fix $(q, v_1, v_2)$ ($O_\varepsilon(X^{A_{\mathrm{lat}}+\varepsilon})$ triples) and $g \in [1, G_{\max}]$. The primitive pair $(\tilde{x}_1, \tilde{x}_2) := (x_1/g, x_2/g) \in [1, C_K X_k/g]^2$ satisfies $v_1 \tilde{x}_1^k \equiv v_2 \tilde{x}_2^k \pmod q$ with $\gcd(v_1 v_2 \tilde{x}_1 \tilde{x}_2, q) = 1$. By Lemma~\ref{lem:crt-minkowski}(1)--(2), there are at most $O_K(k^{\omega(q)}(1 + X_k^2 / (g^2 M_q)))$ primitive solutions per $(q, v_1, v_2, g)$. Summing over $1 \le g \le G_{\max}$ (using $\sum_{g \ge 1} g^{-2} = \pi^2/6$) yields
+\[
+\Wtil_{\mathrm{win, off}}(\Ucal_u; \Qcal) \;\ll_\varepsilon\; X^{A_{\mathrm{lat}} + \varepsilon}\left(\min\!\bigl(X_k,\, M_u^{1/k}\bigr) + \frac{X_k^2}{M_q}\right).
+\]
+Bounding $\min(X_k, M_u^{1/k})$ by $M_u^{1/k}$ gives \texttt{LM}; bounding it by $X_k$ gives \texttt{LH}, where $t_{\mathrm{diag}} \le A_{\mathrm{lat}} + h_k$ eliminates $t_{\mathrm{diag}}$.
+\end{proof}
+
+\subsection{\texorpdfstring{$g$}{g}-Split Congruence-Lattice and Parseval/H\"older Tail Compression}
+
+In Mode \texttt{LM}, summing $O(1)$ trivially over $1 \le g \le M_u^{1/k}$ loses the factor $M_u^{1/k}$ whenever $g$ is large. Partitioning $g$ at an optimal threshold $G_0 \ge 0$---applying Lemma~\ref{lem:crt-minkowski} for $1 \le g \le G_0$ and exploiting the $g^k$-divisibility compression $q \mid (u_1/g^k - u_2/g^k)$ for $g > G_0$---eliminates that loss cleanly.
+
+\begin{proposition}[$g$-Split Lattice + Parseval/H\"older Tail Modes \texttt{SA}, \texttt{SB}, \texttt{SD1}]\label{prop:a9}
+Retain the notation of Proposition~\ref{prop:a8-add}, set $m_{\max} := \max_{i \in I_k} (i/k) \ge 1$, and for any $j_v \in \{0, 2, \dots, K\}$ define the disjoint remainder power core
+\[
+U_0^{\mathrm{rem}}(I_k, j_v) \;:=\; \begin{cases} 0 & \text{if } j_v = 0, \\ \sum_{\substack{1 \le i \le K \\ i \notin I_k,\; j_v \mid i}} u_i & \text{if } j_v \ge 2. \end{cases}
+\]
+For each mode below with $\beta > 0$, setting $\mathrm{bal} := \frac{\beta}{\beta+1} A_{\mathrm{lat}} + \frac{1}{\beta+1} B$, we have the unconditional $3$-term bound
+\begin{equation}\label{eq:prop-a9}
+\log_X \Wtil_{\mathrm{win}}(\Ucal_u; \Qcal) \;\le\; \max\!\bigl(t_{\mathrm{diag}},\;\; t_{\mathrm{lat}},\;\; \mathrm{bal}\bigr) + O(\varepsilon):
+\end{equation}
+\begin{enumerate}
+\item \emph{(Mode \texttt{SA}, requiring $m_{\max} = 1$, i.e.\ $I_k = \{k\}$):} $\beta = 1$, $B = 2u$.
+\item \emph{(Mode \texttt{SB}, requiring $\beta = \frac{3}{2 m_{\max}} + \frac{k}{2} - 1 > 0$):} $B = \frac{3}{2}u - \frac{1}{2} U_0^{\mathrm{rem}}(I_k, j_v) + \frac{1}{2} N_m$.
+\item \emph{(Mode \texttt{SD1}, requiring $j_q \in \{2,\dots,K\}$ dividing some $i \in I_q \setminus \{0\}$ and $\beta = \frac{5}{4 m_{\max}} + \frac{3k}{4} - 1 > 0$):}
+\[
+B \;=\; \frac{5}{4}u - \frac{1}{4} U_0^{\mathrm{rem}}(I_k, j_v) + \frac{3}{4} N_m - \frac{1}{4} Q_0^{(j_q)}.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+If $M_u < 1$, then $\Wtil_{\mathrm{win, off}} = 0$ and $t_{\mathrm{diag}}$ suffices. Assume $M_u \ge 1$ and fix $G_0 \ge 0$.
+
+\emph{Step 1 ($1 \le g \le G_0$).} By the proof of Proposition~\ref{prop:a8-add}(3), pairs with $g = \gcd(x_1, x_2) \le G_0$ contribute at most $O_\varepsilon(X^{A_{\mathrm{lat}} + \varepsilon}(G_0 + X_k^2/M_q)) \ll_\varepsilon X^{\max(A_{\mathrm{lat}} + \log_X G_0,\; t_{\mathrm{lat}}) + \varepsilon}$ (zero when $G_0 = 0$).
+
+\emph{Step 2 (Composite-$I_k$ divisibility and $E_4(\Util_g)$).} For fixed $g \ge 1$, put $\Ucal_g := \{n = v x^k \in \Ucal_u : g \mid x\}$ and $\Util_g := \{n / g^k : n \in \Ucal_g\}$. Set $r_k := |I_k|$ and $m_i := i/k \le m_{\max}$ ($i \in I_k$). Whenever $g \mid \prod_{i \in I_k} u_i^{m_i}$, there exists a factorization $g = \prod_{i \in I_k} d_i$ with $d_i \mid u_i^{m_i}$, equivalently $r_i(d_i) \mid u_i$, where $r_i(d) := \prod_{p^e \parallel d} p^{\lceil e/m_i \rceil} \ge d^{1/m_i} \ge d^{1/m_{\max}}$. Because each $u_i$ ranges over positive integers in $[U_i, 2U_i)$, the number of multiples of $r_i(d_i)$ in $[U_i, 2U_i)$ is at most $\lfloor 2 U_i / r_i(d_i) \rfloor \le 2 U_i / r_i(d_i)$ with \emph{no $+1$ term}. Summing over at most $\tau_{r_k}(g) \ll_{K,\varepsilon} g^\varepsilon$ factorizations yields
+\begin{equation}\label{eq:Ug-card}
+|\Util_g| \;=\; |\Ucal_g| \;\ll_\varepsilon\; X^{u + \varepsilon}\, g^{-1/m_{\max}}.
+\end{equation}
+Furthermore, for any $j_v \ge 2$ (putting $U_0^{\mathrm{rem}} := U_0^{\mathrm{rem}}(I_k, j_v)$), every $\tilde{n} \in \Util_g$ factors uniquely as $\tilde{n} = w \cdot y^{j_v}$ where $y := \prod_{i \notin I_k,\, j_v \mid i} u_i^{i/j_v}$ varies independently of the $g \mid x$ constraint over a set $\Ycal$ of size $|\Ycal| \ll_\varepsilon X^{U_0^{\mathrm{rem}} + \varepsilon}$, while the complementary factor $w$ takes at most $R_g \ll_\varepsilon X^{u - U_0^{\mathrm{rem}} + \varepsilon} g^{-1/m_{\max}}$ values (by the same $r_i(d_i)$ count). Applying Cauchy--Schwarz over $w$ in $S_{\Util_g}(\theta) = \sum_w S_w(\theta)$ as in~\eqref{eq:L4} gives
+\begin{equation}\label{eq:Ug-E4}
+E_4(\Util_g) \;\ll_\varepsilon\; X^\varepsilon R_g\, |\Util_g|^2 \;\ll_\varepsilon\; X^{3u - U_0^{\mathrm{rem}} + \varepsilon}\, g^{-3/m_{\max}}
+\end{equation}
+(valid also for $j_v = 0$, where $U_0^{\mathrm{rem}} = 0$ and trivially $E_4(\Util_g) \le |\Util_g|^3$).
+
+\emph{Step 3 ($g$-compressed difference set $\Mcal_g$ and windowed H\"older bounds).} For fixed $g > G_0$, every counted off-diagonal pair with $\gcd(x_1, x_2) = g$ satisfies $\tilde{u}_1 - \tilde{u}_2 = \tilde{m} q$ with $\tilde{u}_1, \tilde{u}_2 \in \Util_g$ and $1 \le |\tilde{m}| \le M_u / g^k$. Define $\Mcal_g := \{(\tilde{m}, q) : q \in \Qcal,\; 1 \le |\tilde{m}| \le M_u/g^k\}$ ($|\Mcal_g| \ll_\varepsilon X^{N_m + \varepsilon} g^{-k}$) and $S_{\mathrm{mod}, g}(\theta) := \sum_{(\tilde{m},q) \in \Mcal_g} e(\theta \tilde{m} q)$. By the divisor bound, $\|S_{\mathrm{mod}, g}\|_2^2 \ll_\varepsilon X^{N_m + \varepsilon} g^{-k}$. When $j_q \ge 2$ divides some $i \in I_q \setminus \{0\}$, factoring out the $j_q$-th power of $y_q := \prod_{i \in I_q,\, i \ge 1,\, j_q \mid i} t_i^{i/j_q}$ (at most $O_K(X^{Q_0^{(j_q)}})$ choices) from $\tilde{m} q$ (with $t_{>K}$ absorbed into the complementary factor whenever $0 \in I_q$) leaves $O_\varepsilon(X^{N_m-Q_0^{(j_q)}+\varepsilon}g^{-k})$ choices for the signed complementary factor. Each integer $\tilde m q\ne0$ has $O_\varepsilon(X^\varepsilon)$ representations by the divisor bound. Apply the cross-energy argument of Proposition~\ref{prop:fourier-base}(3) with both sets equal to these products: after Cauchy--Schwarz on the complementary factor, each nonzero difference determines that factor up to signed divisors and fixes the two distinct powers up to $X^\varepsilon$ choices. The zero difference contributes at most the complementary count times $|\Mcal_g|^2 X^\varepsilon$. This gives
+\[
+\|S_{\mathrm{mod}, g}\|_4^4 \;=\; E_4(\Mcal_g) \;\ll_\varepsilon\; X^{3 N_m - Q_0^{(j_q)} + \varepsilon}\, g^{-3k}.
+\]
+Putting $F_g(\theta) := \sum_\nu |S_{\Util_g \cap (g^{-k} J_\nu)}(\theta)|^2 \ge 0$, the window multiplicity $\le 3$ yields $\|F_g\|_1 \le 3|\Util_g|$ and $\|F_g\|_2^2 \le 9 E_4(\Util_g)$, whence H\"older interpolation gives $\|F_g\|_{4/3} \le \|F_g\|_1^{1/2}\|F_g\|_2^{1/2} \le 3 |\Util_g|^{1/2} E_4(\Util_g)^{1/4}$. Therefore the contribution of a fixed $g > G_0$ is bounded by:
+\begin{itemize}
+\item \texttt{SA} ($m_{\max} = 1$, divisor bound on $q \mid (\tilde{u}_1 - \tilde{u}_2)$): $\ll_\varepsilon X^\varepsilon |\Util_g|^2 \ll_\varepsilon X^{2u+\varepsilon} g^{-2}$;
+\item \texttt{SB} ($\int_0^1 F_g S_{\mathrm{mod},g} \le \|F_g\|_2 \|S_{\mathrm{mod},g}\|_2$): $\ll_\varepsilon X^{\frac{3}{2}u - \frac{1}{2}U_0^{\mathrm{rem}} + \frac{1}{2}N_m + \varepsilon} g^{-(\frac{3}{2 m_{\max}} + \frac{k}{2})}$;
+\item \texttt{SD1} ($\int_0^1 F_g S_{\mathrm{mod},g} \le \|F_g\|_{4/3} \|S_{\mathrm{mod},g}\|_4$): $\ll_\varepsilon X^{\frac{5}{4}u - \frac{1}{4}U_0^{\mathrm{rem}} + \frac{3}{4}N_m - \frac{1}{4}Q_0^{(j_q)} + \varepsilon} g^{-(\frac{5}{4 m_{\max}} + \frac{3k}{4})}$.
+\end{itemize}
+In every case, the $g$-exponent is $-(1+\beta)$ with $\beta > 0$, so summing over $g > G_0$ converges and contributes $\ll_\varepsilon X^{B + \varepsilon} \min(1, G_0^{-\beta})$.
+
+\emph{Step 4 (Guard-free minimax collapse).} If $A_{\mathrm{lat}} < B$, choose $G_0 := X^{(B - A_{\mathrm{lat}})/(\beta+1)} > 1$, equating $A_{\mathrm{lat}} + \log_X G_0 = B - \beta\log_X G_0 = \mathrm{bal}$. If $A_{\mathrm{lat}} \ge B$, take $G_0 = 0$ (all $g \ge 1$ enter the convergent sum $\zeta(1+\beta) = O_\beta(1)$), giving $\max(t_{\mathrm{diag}}, B) \le \max(t_{\mathrm{diag}}, \mathrm{bal})$ since $A_{\mathrm{lat}} \ge B \implies \mathrm{bal} \ge B$. Thus~\eqref{eq:prop-a9} holds unconditionally.
+\end{proof}
+
+\section{Multiplicative Dirichlet Character Factorization of Congruence Energy}\label{sec:multiplicative}
+
+Additive exponential sums $e(\theta n)$ cannot separate the multiplicative coordinates of an anatomic integer $n = n_{>K}\prod_{i=1}^K n_i^i$. Because every triple in~\eqref{eq:signed-abc} satisfies $\gcd(rs, q) = 1$, the congruence $u_1 \equiv u_2 \pmod q$ lives in the multiplicative group $(\ZZ/q\ZZ)^\times$, where expanding by Dirichlet characters $\chi \pmod q$ factors $\chi(n) = \chi(n_{>K})\prod_{i=1}^K \chi^i(n_i)$ completely.
+
+\begin{lemma}[Composite-Modulus $2m$-th Moment Bound]\label{lem:char-moment}
+Let $i \ge 1$ and $m \ge 1$ be fixed integers, let $U \ge 1$, and let $q \ge 1$ be any positive integer. Put $S_i(\chi; U) := \sum_{x \in [U, 2U) \cap \ZZ} \chi^i(x)$. Then for every $\varepsilon > 0$,
+\[
+\frac{1}{\varphi(q)}\sum_{\chi \pmod q} \bigl|S_i(\chi; U)\bigr|^{2m} \;\ll_{i,m,\varepsilon}\; (U q)^\varepsilon \left(U^m + \frac{U^{2m}}{q}\right).
+\]
+\end{lemma}
+
+\begin{proof}
+Set $H := (2U)^m$. Expanding the $m$-th power gives $S_i(\chi; U)^m = \sum_{n=1}^H r_m(n)\chi^i(n)$ with $0 \le r_m(n) \le \tau_m(n) \ll_{m,\varepsilon} H^{\varepsilon/2}$. By exact orthogonality of Dirichlet characters modulo $q$ (with $\chi(n) = 0$ whenever $\gcd(n, q) > 1$),
+\begin{align*}
+\frac{1}{\varphi(q)}\sum_{\chi \pmod q} \bigl|S_i(\chi; U)\bigr|^{2m}
+&\;=\; \sum_{\substack{1 \le n_1, n_2 \le H \\ \gcd(n_1 n_2, q) = 1 \\ n_1^i \equiv n_2^i \pmod q}} r_m(n_1) r_m(n_2) \\
+&\;\ll_{m,\varepsilon}\; H^\varepsilon \cdot \#\bigl\{(n_1, n_2) \in [1, H]^2 : \gcd(n_1 n_2, q) = 1,\; n_1^i \equiv n_2^i\,(\bmod\, q)\bigr\}.
+\end{align*}
+For each counted pair $(n_1, n_2)$, extract $g := \gcd(n_1, n_2) \in [1, H]$ ($\gcd(g, q) = 1$) and write $n_1 = g v_1$, $n_2 = g v_2$ with $1 \le v_1, v_2 \le H/g$ and $\gcd(v_1, v_2) = 1$. Canceling $g^i \pmod q$ gives $(v_1 v_2^{-1})^i \equiv 1 \pmod q$ in $(\ZZ/q\ZZ)^\times$. By Lemma~\ref{lem:crt-minkowski}(1), there are at most $2 i^{\omega(q)} \ll_{i,\varepsilon} q^\varepsilon$ roots $\zeta \in (\ZZ/q\ZZ)^\times$ of $\zeta^i \equiv 1 \pmod q$, and for each $\zeta$ and $g$, Lemma~\ref{lem:crt-minkowski}(2) bounds the primitive pairs $(v_1, v_2) \in [1, H/g]^2 \cap \Lambda_\zeta$ by $1 + 25 (H/g)^2 / q$. Summing over $1 \le g \le H$ yields
+\[
+\sum_{g=1}^H \left(1 + \frac{25 H^2}{g^2 q}\right) \;\le\; H + \frac{25\pi^2}{6}\cdot\frac{H^2}{q} \;<\; H + \frac{42 H^2}{q}.
+\]
+Multiplying by $2 i^{\omega(q)} H^\varepsilon$ and recalling $H = (2U)^m \ll_m U^m$ completes the proof.
+\end{proof}
+
+\begin{proposition}[Multiplicative Dirichlet Character Factorization: Modes \texttt{MD} and \texttt{MG}]\label{prop:a10}
+Fix $t \in \{a,b,c\}$, nonempty $I_q \subseteq \{0, 1, \dots, K\}$, and $u \in \{r, s\}$. Let $J \subseteq \{1, \dots, K\}$ be a nonempty subset and let $\{m_i\}_{i \in J}$ be positive integers satisfying $\sum_{i \in J} \frac{1}{m_i} \le 1$. Then unconditionally, for every $\varepsilon > 0$,
+\begin{equation}\label{eq:prop-a10}
+\log_X \Wtil_{\mathrm{win}}(\Ucal_u; \Qcal) \;\le\; \log_X \Wtil(\Ucal_u; \Qcal) + O(1/\log X) \;\le\; q_{\mathrm{w}} + 2u - \sum_{i \in J} \min\!\left(u_i,\;\; \frac{q_{\mathrm{sz}}}{m_i}\right) + O(\varepsilon).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix $q \in \Qcal$. Every $n \in \Ucal_u$ has a unique representation $n = n_{>K}\prod_{i=1}^K n_i^i$ with $n_{>K} \in \Tcal_u$ and $n_i \in [U_i, 2U_i) \cap \ZZ$. Dropping pairwise coprimality and squarefreeness replaces $\Ucal_u$ by the Cartesian product $\Tcal := \Tcal_u \times \prod_{i=1}^K ([U_i, 2U_i) \cap \ZZ)$, which can only increase the residue-class multiplicities $\#\{n : n \equiv h \pmod q\} \ge 0$ for each $h \in (\ZZ/q\ZZ)^\times$, and hence can only increase their sum of squares $\Wtil(\Ucal_u; q)$. By exact Dirichlet character orthogonality modulo $q$,
+\[
+\Wtil(\Ucal_u; q) \;\le\; \frac{1}{\varphi(q)}\sum_{\chi \pmod q} \bigl|S_{\mathrm{tail}}(\chi)\bigr|^2 \prod_{i=1}^K \bigl|S_i(\chi; U_i)\bigr|^2,
+\]
+where $S_{\mathrm{tail}}(\chi) := \sum_{y \in \Tcal_u} \chi(y)$. Bound $|S_{\mathrm{tail}}(\chi)|^2 \le |\Tcal_u|^2$ and $|S_i(\chi; U_i)|^2 \le (2U_i)^2$ for $i \notin J$ in $L^\infty$. For the remaining product $\prod_{i \in J} |S_i(\chi; U_i)|^2$, apply H\"older's inequality over the probability measure $\frac{1}{\varphi(q)}\sum_{\chi \pmod q}$ with exponents $m_i$ (valid since $\sum_{i \in J} \frac{1}{m_i} \le 1$, assigning any slack to the constant $1$) together with Lemma~\ref{lem:char-moment}:
+\begin{align*}
+\frac{1}{\varphi(q)}\sum_{\chi \pmod q} \prod_{i \in J} \bigl|S_i(\chi; U_i)\bigr|^2
+&\;\le\; \prod_{i \in J} \left(\frac{1}{\varphi(q)}\sum_{\chi \pmod q} \bigl|S_i(\chi; U_i)\bigr|^{2 m_i}\right)^{1/m_i} \\
+&\;\ll_{K,\mathbf{m},\varepsilon}\; X^{\varepsilon/2} \prod_{i \in J} \left(U_i + \frac{U_i^2}{M_q^{1/m_i}}\right).
+\end{align*}
+Multiplying by $|\Tcal_u|^2 \prod_{i \notin J} (2U_i)^2 \ll_\varepsilon X^{2u - 2\sum_{i \in J} u_i + \varepsilon/2}$ and summing over $q \in \Qcal$ ($|\Qcal| \ll_\varepsilon X^{q_{\mathrm{w}} + \varepsilon/2}$) gives
+\begin{align*}
+\log_X \Wtil(\Ucal_u; \Qcal)
+&\;\le\; q_{\mathrm{w}} + 2u - 2\sum_{i \in J} u_i + \sum_{i \in J} \max\!\left(u_i,\; 2u_i - \frac{q_{\mathrm{sz}}}{m_i}\right) + O(\varepsilon) \\
+&\;=\; q_{\mathrm{w}} + 2u - \sum_{i \in J} \min\!\left(u_i,\; \frac{q_{\mathrm{sz}}}{m_i}\right) + O(\varepsilon).
+\end{align*}
+Finally, $\Wtil_{\mathrm{win}}(\Ucal_u; \Qcal) \le 3\,\Wtil(\Ucal_u; \Qcal)$ yields~\eqref{eq:prop-a10}.
+\end{proof}
+
+\begin{remark}[Exact Linearization of Modes \texttt{MD} and \texttt{MG}]
+In the branch-and-bound proof tree, Proposition~\ref{prop:a10} is linearized in two exact ways:
+\begin{itemize}
+\item \emph{Mode \texttt{MD} (direct expansion):} using $-\sum_{i \in J} \min(u_i, q_{\mathrm{sz}}/m_i) = \max_{S \subseteq J}(-\sum_{i \in S} u_i - \sum_{i \in J \setminus S} q_{\mathrm{sz}}/m_i)$ emits $2^{|J|}$ direct $2D$-bounding terms with zero spatial guards.
+\item \emph{Mode \texttt{MG} (guarded expansion):} for any index $i \in J$ flagged ``\texttt{le}'' (resp.\ ``\texttt{ge}''), we split on the halfspace guard $u_i \ge q_{\mathrm{sz}}/m_i$ (resp.\ $u_i \le q_{\mathrm{sz}}/m_i$); on the complementary child, $\min(u_i, q_{\mathrm{sz}}/m_i)$ collapses linearly to $u_i$ (resp.\ $q_{\mathrm{sz}}/m_i$), shrinking branching when $|J| \in \{2, 3\}$.
+\end{itemize}
+Both linearizations are strictly exhaustive; in particular, on every point where all guards fail, the remaining $2^{|\mathrm{both}|}$ branches coincide with~\eqref{eq:prop-a10}.
+\end{remark}
+
+\section{Exact Rational Farkas Certification: Proofs of Theorems~\ref{thm:11-20} and~\ref{thm:lambda-curve}}\label{sec:cert}
+
+\subsection{Soundness and Finite-Tree Perturbation Stability}
+
+Let $A x \le b$ ($x \in \RR_{\ge 0}^n$, $n = 3K + 8 = 38$, with objective coordinate $x_{j_D} = D$ and unit vector $e_{j_D}$) be the base linear system of Proposition~\ref{prop:base-anatomic}, Proposition~\ref{prop:fourier-base}(1)--(2), Corollary~\ref{cor:zero-branch} (when $\lambda \le 1$), and the region-specific inequalities of Proposition~\ref{prop:fourier-base}(3) on one of the three regions $\mathcal{R}_1, \mathcal{R}_2, \mathcal{R}_3$.
+
+Every cut in Sections~\ref{sec:lattices}--\ref{sec:multiplicative} has the disjunctive form: on every dyadic box, at least one linear inequality $\alpha_\ell^\top x \le \beta_\ell + O(\varepsilon) + O_K(1/\log X)$ ($\ell = 1, \dots, m$) holds. A \emph{rational Farkas proof tree} for $D \le D^*$ consists of three finite rooted trees (one for each region $\mathcal{R}_1, \mathcal{R}_2, \mathcal{R}_3$) in which:
+\begin{enumerate}
+\item every internal node specifies a valid cut from Propositions~\ref{prop:a1}, \ref{prop:a4}, \ref{prop:a6c}, \ref{prop:a8-add}, \ref{prop:a9}, or~\ref{prop:a10} and has one child per branch $\alpha_\ell^\top x \le \beta_\ell$;
+\item every leaf stores an explicit sparse rational vector $y \in \QQ_{\ge 0}^M$ (where $M$ is the number of active inequalities along the root-to-leaf path) satisfying in exact rational arithmetic
+\begin{equation}\label{eq:farkas}
+y_i \ge 0 \quad (\forall i), \qquad (A_{\mathrm{path}}^\top y)_j \ge (e_{j_D})_j \quad (\forall j \in \{1,\dots,n\}), \qquad b_{\mathrm{path}}^\top y \le D^*.
+\end{equation}
+\end{enumerate}
+
+\begin{lemma}[Soundness and Perturbation Stability of Exact Farkas Trees]\label{lem:farkas-sound}
+Suppose a finite rational Farkas proof tree for $(\lambda, D^*)$ satisfies~\eqref{eq:farkas} at every leaf. Then $N_\lambda(X) \ll_\varepsilon X^{D^* + \varepsilon}$ for every $\varepsilon > 0$.
+\end{lemma}
+
+\begin{proof}
+Let $\eta > 0$ be arbitrary, and define $Y_{\max} := \max_{\text{leaf}} \|y\|_1 < \infty$ over the finite set of leaves in all three region trees. Choose $\delta := \eta / (2 C_0(1 + Y_{\max}))$, where $C_0$ bounds the implicit constants multiplying $\delta$ in the $O(\delta)$ error terms of Propositions~\ref{prop:base-anatomic}--\ref{prop:a10}. For any $X \ge 2$ and any nonempty dyadic box of~\eqref{eq:signed-abc}, its exponent vector $x \in \RR_{\ge 0}^n$ lies in at least one region $\mathcal{R}_r$ (up to $O_K(1/\log X)$ in $c \le b$) and satisfies at least one branch at every internal node, hence reaches some leaf where $A_{\mathrm{path}} x \le b_{\mathrm{path}} + \Delta_X \mathbf{1}$ with $\Delta_X \le C_0 \delta + O_{K,\delta}(1/\log X)$. Taking the inner product with $y \in \QQ_{\ge 0}^M$ and using $x \ge 0$ and~\eqref{eq:farkas} yields
+\[
+D \;=\; e_{j_D}^\top x \;\le\; y^\top A_{\mathrm{path}} x \;\le\; y^\top b_{\mathrm{path}} + \|y\|_1 \Delta_X \;\le\; D^* + \frac{\eta}{2} + O_{K,\eta,\text{tree}}\!\left(\frac{1}{\log X}\right).
+\]
+Summing over the $O_K((\log X)^{3K+7})$ dyadic boxes and over dyadic ranges of $c \in (2^{-m-1} X, 2^{-m} X]$ yields $N_\lambda(X) \ll_\eta X^{D^* + \eta}$.
+\end{proof}
+
+\subsection{Certificate Census and Proofs of Theorems~\ref{thm:11-20} and~\ref{thm:lambda-curve}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:11-20}]
+For $\lambda = 1$ and $D^* = \frac{11}{20}$, the compressed certificate \texttt{certificates/\allowbreak cert\_lam\_1\_1\_D\_11\_20.json.gz} ($14.63$\,MiB gzipped; $40.80$\,MiB uncompressed JSON) encodes a complete $3$-region rational Farkas proof tree ($K = 10$) with $94{,}910$ leaves, $40{,}179$ internal branches, and maximum depth $72$:
+\begin{itemize}
+\item Region $\mathcal{R}_1$ ($a \ge b \ge c$): $23{,}680$ leaves, max depth $56$;
+\item Region $\mathcal{R}_2$ ($b \ge a \ge c$): $33{,}253$ leaves, max depth $65$;
+\item Region $\mathcal{R}_3$ ($b \ge c \ge a$): $37{,}977$ leaves, max depth $72$.
+\end{itemize}
+Across all $40{,}179$ internal branches, only the five proved cut families of Sections~\ref{sec:lattices}--\ref{sec:multiplicative} appear:
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Cut family & Prop.~\ref{prop:a1} (\texttt{cong}) & Prop.~\ref{prop:a1} (\texttt{gon}) & Props.~\ref{prop:a8-add}--\ref{prop:a10} (\texttt{a8}) & Prop.~\ref{prop:a4} (\texttt{a4}) & Prop.~\ref{prop:a6c} (\texttt{a6c}) \\
+\midrule
+Internal branches & $18{,}536$ & $10{,}447$ & $8{,}580$ & $2{,}505$ & $111$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Within the $8{,}580$ congruence-energy branches ($17{,}160$ side-mode invocations; $521$ branches include the tail modulus $0 \in I_q$), the exact side-mode census is: \texttt{SD1} ($5{,}648$), \texttt{LM} ($3{,}208$), \texttt{SA} ($2{,}372$), \texttt{MD} ($2{,}315$), \texttt{A} ($2{,}100$), \texttt{SB} ($851$), \texttt{MG} ($558$), \texttt{B} ($57$), and \texttt{LH} ($51$). No other cut types or modes occur. Running the zero-tolerance pure-stdlib verifier \texttt{verify/verify\_abc\_certificate.py} checks~\eqref{eq:farkas} at all $94{,}910$ leaves in exact \texttt{fractions.Fraction} arithmetic and confirms that the worst exact leaf bound equals $\frac{11}{20}$. By Lemma~\ref{lem:farkas-sound}, $N_1(X) \ll_\varepsilon X^{11/20+\varepsilon}$. Since $N_\lambda(X) \le N_1(X)$ for every $\lambda \in (0, 1]$, Theorem~\ref{thm:11-20} follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lambda-curve}]
+For each of the ten grid points $\lambda \in [\frac{9}{11}, 2]$ in Table~\ref{tab:lambda-curve}, a standalone $3$-region rational Farkas proof tree ($K = 10$) using exclusively the proved cut families of Sections~\ref{sec:lattices}--\ref{sec:multiplicative} is archived in \texttt{certificates/} and independently verified in exact \texttt{Fraction} arithmetic by \texttt{verify/verify\_abc\_certificate.py --all}. At $\lambda = 2$, the $15$-leaf certificate uses solely $3$ linear geometry-of-numbers branches (\texttt{gon}) and $9$ quadratic congruence-lattice branches (\texttt{cong}, $k=2$), proving $N_2(X) \ll_\varepsilon X^{1+\varepsilon}$ without any determinant method. Lemma~\ref{lem:farkas-sound} completes the proof.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Certified $10$-point $\lambda$-curve on $[\frac{9}{11}, 2]$ ($K = 10$), compared against BBLT~\cite{BBLT25} and de Bruijn~\cite{dB62}. Each row is backed by a standalone gzipped exact Farkas certificate verified with zero tolerance via \texttt{verify/\allowbreak verify\_abc\_\allowbreak certificate.py --all}.}\label{tab:lambda-curve}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$\lambda$ & Certified $D^*(\lambda)$ & Decimal & Exact leaves & Max depth & BBLT~\cite{BBLT25} & de Bruijn ($2\lambda/3$) \\
+\midrule
+$9/11$ & $119/250$ & $0.476000$ & $6{,}743$ & $28$ & $0.545455$ & $0.545455$ \\
+$5/6$ & $12/25$ & $0.480000$ & $11{,}058$ & $30$ & $0.554167$ & $0.555556$ \\
+$7/8$ & $62/125$ & $0.496000$ & $11{,}899$ & $30$ & $0.578125$ & $0.583333$ \\
+$9/10$ & $127/250$ & $0.508000$ & $15{,}144$ & $40$ & $0.592500$ & $0.600000$ \\
+$19/20$ & $53/100$ & $0.530000$ & $24{,}259$ & $43$ & $0.600000$ & $0.633333$ \\
+$1$ & $11/20$ & $0.550000$ & $94{,}910$ & $72$ & $0.650000$ & $0.666667$ \\
+$5/4$ & $171/250$ & $0.684000$ & $1{,}676$ & $51$ & $0.793750$ & $0.833333$ \\
+$3/2$ & $5/6$ & $0.833333$ & $555$ & $48$ & $0.937500$ & $1.000000$ \\
+$7/4$ & $24/25$ & $0.960000$ & $2{,}203$ & $37$ & $1.081250$ & $1.166667$ \\
+$2$ & $1$ & $1.000000$ & $15$ & $4$ & $1.225000$ & $1.333333$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At the grid points $5/4$ and $7/4$, the exact maximum leaf values sharpen the stated targets slightly to $4881/7136$ and $1271/1324$, respectively; these are also checked against the manifest.
+
+\begin{corollary}[Two intervals from the archived trees]\label{cor:intervals}
+For each of the following intervals, $N_\lambda(X)\ll_\varepsilon X^{E(\lambda)+\varepsilon}$ with
+\[
+\begin{aligned}
+E(\lambda)&=\frac{62}{125}+\frac{2796}{2875}\left(\lambda-\frac78\right),
+ &\frac78\le\lambda\le\frac{1229}{1398},\\
+E(\lambda)&=\frac{11}{20}+\frac{17}{12}(\lambda-1),
+ &1\le\lambda\le\frac{88}{85}.
+\end{aligned}
+\]
+In particular $N_\lambda(X)=o(X^{1/2})$ for each fixed $0<\lambda<1229/1398$, and $N_\lambda(X)\ll_\varepsilon X^{3/5+\varepsilon}$ uniformly for $0<\lambda\le88/85$.
+\end{corollary}
+
+\begin{proof}
+Fix either archived tree, at $\lambda_0=7/8$ or $\lambda_0=1$, and retain its row ordering. The radical budget $L\le\lambda$ is row zero. For a leaf vector $y$, replacing its right-hand side by $\lambda$ leaves $A^\top y$ unchanged and gives the affine bound
+\[
+ H_y(\lambda)=b(\lambda_0)^\top y+(\lambda-\lambda_0)y_0.
+\]
+At the left endpoint the usual leaf check bounds $H_y$ by $62/125$ or $11/20$. At the respective right endpoints $1229/1398$ and $88/85$, the verifier checks $H_y\le1/2$ at every one of the $11{,}899$ leaves and $H_y\le3/5$ at every one of the $94{,}910$ leaves. Affine interpolation at each leaf gives the two displayed lines.
+
+For the interval crossing $1$, the zero-branching base cuts require justification. By Proposition~\ref{prop:a1} each of these rows originally gives $D\le\max(W_{\rm out},L-1)+O(\delta)+O_{K,\delta}(1/\log X)$. If any row uses the $L-1$ alternative, then $D\le\lambda-1$ up to the same error, already below $E(\lambda)$ throughout this interval. Otherwise all the original base rows hold with their usual errors and Lemma~\ref{lem:farkas-sound} applies. The constants are uniform on each interval because the tree, analytic estimates and dual vectors are fixed. Monotonicity treats smaller $\lambda$; strict inequality $E(\lambda)<1/2$ permits a sufficiently small $\varepsilon$ for the little-oh conclusion.
+\end{proof}
+
+\begin{corollary}[An elementary upper bound from four congruence cuts]\label{cor:four}
+In a dyadic box the exponent satisfies
+\[
+ D \le \max\{L-1,(2+\alpha)/3\}+O(\varepsilon)+O_{K,\varepsilon}(1/\log X).
+\]
+In particular $N_\lambda(X)\ll_\varepsilon X^{\max\{1,\lambda-1\}+\varepsilon}$ for $\lambda>0$. This recovers the upper-bound exponent of Kane~\cite{Kan15} throughout $2\le\lambda\le3$ using only anatomic weights and congruence lattices.
+\end{corollary}
+
+\begin{proof}
+Write $S_i=a_i+b_i+c_i$. Use the four cuts of Proposition~\ref{prop:a1} with singleton blocks: the linear cut selecting index $1$ on every side, and the three quadratic cuts selecting index $1$ on the modulus side and index $2$ on the other two. All have second branch $L-1$. If that branch supplies any bound, the result follows. Otherwise the linear cut gives $D\le L-S_1$, and the sum of the three quadratic inequalities gives $3D\le3L-S_1-2S_2$, up to the indicated errors. Adding three copies of the first inequality and dividing by two yields
+\[
+ 3D\le3L-2S_1-S_2.
+\]
+Every index $i\ge3$ has weight at least three, and the full tail has weight at least $K+1\ge3$ per radical factor. Thus on each side $t$ one has $3t-2t_1-t_2\le\sigma_t$ by Proposition~\ref{prop:base-anatomic}(2). Summing gives $3D\le2+\alpha$. Use $L\le\lambda$, $\alpha\le1$, and sum the dyadic boxes.
+\end{proof}
+
+\section{The Method-Specific \texorpdfstring{$D = 1/2$}{D = 1/2} Structural Barrier: Proof of Theorem~\ref{thm:barrier}}\label{sec:barrier}
+
+\begin{proof}[Proof of Theorem~\ref{thm:barrier}]
+At the symmetric $(1, 5)$ configuration~\eqref{eq:fifth-power-barrier}, we have $a_1 = a_5 = b_1 = b_5 = c_1 = c_5 = \frac{1}{6}$, all other $a_i, b_i, c_i, t_{\mathrm{tail}} = 0$, $a = b = c = \frac{1}{3}$, $L = 1$, $\alpha = 1$, and $A = B = C = \frac{1}{6}$. Every base constraint in Propositions~\ref{prop:base-anatomic} and~\ref{prop:fourier-base} holds at $D = \frac{1}{2}$ (indeed $6D = 3 \le 4 - \frac{1}{2} = \frac{7}{2}$, $4D = 2 \le \frac{8}{3} - \frac{1}{3} = \frac{7}{3}$, $2D = 1 \le 1 + \frac{1}{3} - \frac{1}{6} = \frac{7}{6}$, and $a_1 + 5 a_5 = 1$). We check the remaining disjunctions and the norm and fiber estimates.
+
+\emph{Congruence, surface and Pell/Thue cuts.}
+Let $n$ count the selected positive-weight coordinates in Proposition~\ref{prop:a1}. If $n\le3$ then $W_{\rm out}=1-n/6\ge1/2$. For $k=1$ and $n>3$ at least one fifth-power coordinate is selected, so the second branch is at least $4/6$. For $k\ge2$, selecting four coordinates requires $k=5$, both fifth powers on the other sides, and both coordinates on the modulus side. The second branch then equals $1/3-1+(1+1+1+5)/6=2/3$. In Proposition~\ref{prop:a4} there is at most one positive-weight coordinate per side, so its first branch suffices. The first branch of Proposition~\ref{prop:a6c} gives $2D\le L=1$. The zero-branching base cuts hold since they subtract at most $3/6$ from $L$.
+
+\emph{Congruence energy.}
+If the modulus uses coordinate $1$ or $5$, then $q_{\rm w}\ge1/6$ and $t_{\rm diag}=q_{\rm w}+u\ge1/2$. This term occurs in \texttt{A}, \texttt{B}, \texttt{LM}, \texttt{SA}, \texttt{SB} and \texttt{SD1}; the first \texttt{LH} term dominates it. For \texttt{MD} and \texttt{MG}, the total saving is at most $\sum_i u_i\le u$, so their numerical upper bound is also at least $q_{\rm w}+u$. If neither active coordinate is used, $q_{\rm w}=q_{\rm sz}=0$. Then \texttt{A}, \texttt{MD} and \texttt{MG} allow $2u=2/3$; \texttt{B} allows $3u/2-U_0/2+1/2=11/12$; every lattice or split mode allows $t_{\rm lat}=2u+2(h_k-w_k)\ge2/3$. Pairing any two side bounds therefore admits $2D=1$. These computations evaluate the upper-bound formulas directly. The actual diagonal counts only pairs $(q,n)$ with $\gcd(q,n)=1$.
+
+\emph{Full-circle norms and fiber summation.}
+For a full side set of size $B^{2+o(1)}$, probability-measure monotonicity and Parseval give $\|S\|_p\ge\|S\|_2=B^{1+o(1)}$ for $p\ge2$. Such sizes occur for unrestricted side boxes, for example by taking the two coordinates to be distinct primes in disjoint fixed intervals of lengths comparable to $B$ and using unique factorization. The product of three such norms is at least $B^{3+o(1)}$. This argument uses the full integration interval. For fiber summation, charging one for each of $\asymp B^3$ outer triples costs $\asymp B^3$, even if each remaining fiber has a uniform constant point bound. Fixing the three coefficients gives smooth projective quintics of genus six; Faltings~\cite{Fal83} gives finiteness for each individual curve, with no uniform bound supplied by that theorem. Charging $O_\varepsilon(B^{1+\varepsilon})$ for each of $O(B^2)$ outer pairs similarly gives the exponent $1/2$. These costs describe the specified summation rules and carry no lower bound for $N_1(X)$.
+
+\emph{Exact classification of~\eqref{eq:egyptian}.} Consider general balanced configurations $x u^{k_a} + y v^{k_b} = z w^{k_c}$ ($2 \le k_a \le k_b \le k_c$) with $x, u \sim X^{t_a}$, $y, v \sim X^{t_b}$, $z, w \sim X^{t_c}$ satisfying full size $(k_s + 1) t_s = 1$, i.e.\ $t_s = \frac{1}{k_s + 1}$ ($s \in \{a,b,c\}$). The total radical exponent is $L = 2(t_a + t_b + t_c)$, and fixing $(u, v, w)$ costs $t_a + t_b + t_c = L/2$. Thus $L = 1$ and $D = L/2 = \frac{1}{2}$ hold simultaneously if and only if
+\[
+\frac{1}{k_a + 1} + \frac{1}{k_b + 1} + \frac{1}{k_c + 1} \;=\; \frac{1}{2}.
+\]
+Since $k_a \le k_b \le k_c$, we have $\frac{3}{k_a + 1} \ge \frac{1}{2}$, hence $k_a \le 5$ (with equality if and only if $k_a = k_b = k_c = 5$). For each such $k_a$ set $r=1/2-1/(k_a+1)>0$. Ordering gives $k_b+1\le 2/r\le12$. For each of these finitely many $k_b$, a positive residual $r-1/(k_b+1)$ determines $k_c+1$ uniquely as its reciprocal. Checking integrality and $k_c\ge k_b$ via $\frac{1}{k_b+1} + \frac{1}{k_c+1} = \frac{1}{2} - \frac{1}{k_a+1}$ yields exactly the ten integer triples:
+\[
+(2,6,41),\; (2,7,23),\; (2,8,17),\; (2,9,14),\; (2,11,11),\; (3,4,19),\; (3,5,11),\; (3,7,7),\; (4,4,9),\; (5,5,5),
+\]
+of which $(5,5,5)$ is the unique symmetric triple.
+\end{proof}
+
+\section{Verification Scope, Computational Supplements, and AI Provenance}\label{sec:verification}
+
+The verification supplements have the following scope.
+\begin{enumerate}
+\item \textbf{Exact rational certificate verifier} (\texttt{verify/\allowbreak verify\_abc\_\allowbreak certificate.py}) with the archived trees. The verifier uses pure Python standard-library code (\texttt{gzip}, \texttt{json}, \texttt{math}, \texttt{fractions.Fraction}; zero external libraries, zero floating-point operations). Invoking \texttt{python verify/\allowbreak verify\_abc\_\allowbreak certificate.py --all} reconstructs the base linear system and all cut rows from first principles, algebraically verifies all exact rational inequalities~\eqref{eq:rho-cond1}--\eqref{eq:rho-cond2} for $\rho_m$ ($2 \le m \le 12$), and checks~\eqref{eq:farkas} with zero tolerance at every leaf of all ten certificates in Table~\ref{tab:lambda-curve}. A separate test compares every distinct archived cut with the displayed formulas at the origin and every non-objective coordinate unit vector. These evaluations determine all affine coefficients. The test also checks rejection of altered certificates under optimized Python. The exhaustive leaf verification certifies the finite LP branch-and-bound deductions. The constant checks certify the rational inequalities for $\rho_m$; the analytic and Diophantine validity of the cut families themselves rests on the mathematical proofs in Sections~\ref{sec:anatomic}--\ref{sec:multiplicative}.
+\item \textbf{Elementary helper test suite} (\texttt{verify/\allowbreak verify\_cut\_\allowbreak lemmas.py}): pure-stdlib Python sanity checks on finite ranges covering the CRT root bound $\le 2 k^{\omega(M)}$ ($55{,}000$ pairs plus prime-power brute force), Minkowski $2$D primitive lattice counts ($1{,}808$ boxes), thin-parallelogram containment ($1{,}816$ coprime triples, $k = 1\dots 5$), exact Parseval cross-energy and three-region partition ($252$ rational triples), exact Dirichlet character $2m$-th moment orthogonality ($28$ cases, including $q=1$), exact \texttt{Fraction} checks of Proposition~\ref{prop:a9} minimax collapse, \texttt{LH} dominance, and \texttt{MG} guard exhaustiveness ($3{,}000$ instances), and the exact $10$-tuple enumeration of~\eqref{eq:egyptian}.
+\item \textbf{Lean~4.36.0 algebraic helper lemmas} (\texttt{lean/ExceptionalSetHelpers.lean}): $9$ standalone kernel-checked theorems (zero external dependencies, zero warnings, zero \texttt{sorry}) formalizing the $(K+1)$-full tail weight inequality, Corollary~\ref{cor:zero-branch} zero-branching dominance, Mode~\texttt{LH} $2$-term dominance, Proposition~\ref{prop:a9} guard-free minimax collapse, Mode~\texttt{MG} guard exhaustiveness, uniqueness of the symmetric $D = \frac{1}{2}$ vertex $k = 5$, the bound $k_a \le 5$, and both directions of the full ten-triple classification in~\eqref{eq:egyptian}. A ninth theorem proves the cleared weighted addition in Corollary~\ref{cor:four}. \emph{Scope caveat:} these are elementary algebraic and order-theoretic helpers only; they do not formalize the analytic or Diophantine theorems of Sections~\ref{sec:anatomic}--\ref{sec:multiplicative}.
+\item \textbf{AI provenance \& correspondence:} Akram Younso (\href{mailto:AkramYounso@protonmail.com}{\texttt{AkramYounso@protonmail.com}}) led project direction, problem selection, and adversarial audit orchestration. Substantive mathematical contributions---including the thin-parallelogram $\alpha$-cancellation, the composite-$m$ Capelli/Mason--Stothers refinement of Proposition~\ref{prop:a4}, the windowed modular Parseval and $g$-split congruence-lattice framework, the multiplicative Dirichlet character factorization, the tail-modulus inclusion, and the $D = \frac{1}{2}$ structural barrier analysis---as well as manuscript drafting, certificate search/verification code, and Lean helpers were developed collaboratively using Gemini models via Google Antigravity. A subsequent audit with OpenAI Codex revised the proofs and verifier, formalized the ordered power-triple classification, and derived Corollaries~\ref{cor:intervals} and~\ref{cor:four}. \emph{Status caveat:} the analytic and Diophantine cut proofs in Sections~\ref{sec:anatomic}--\ref{sec:multiplicative} await independent human refereeing.
+\end{enumerate}
+
+\begin{thebibliography}{BBLT25}
+
+\bibitem[BBLT25]{BBLT25}
+C.~Bernert, T.~Browning, J.~D.~Lichtman, and J.~Ter\"av\"ainen, \emph{Bounds on the exceptional set in the $abc$ conjecture}, arXiv:2410.12234v2 (2026).
+
+\bibitem[BP89]{BP89}
+E.~Bombieri and J.~Pila, \emph{The number of integral points on arcs and ovals}, Duke Math. J. \textbf{59} (1989), no.~2, 337--357.
+
+\bibitem[BS87]{BS87}
+E.~Bombieri and W.~M.~Schmidt, \emph{On Thue's equation}, Invent. Math. \textbf{88} (1987), no.~1, 69--81.
+
+\bibitem[BV25]{BV25}
+T.~Browning and M.~Verzobio, \emph{Counting integer points on affine surfaces with a side condition}, Discrete Anal. \textbf{2025:12}, 25~pp. (arXiv:2408.11453).
+
+\bibitem[dB62]{dB62}
+N.~G.~de Bruijn, \emph{On the number of integers $\le x$ whose prime factors divide $n$}, Illinois J. Math. \textbf{6} (1962), 137--141.
+
+\bibitem[Fal83]{Fal83}
+G.~Faltings, \emph{Endlichkeitss\"atze f\"ur abelsche Variet\"aten \"uber Zahlk\"orpern}, Invent. Math. \textbf{73} (1983), no.~3, 349--366.
+
+\bibitem[HB84]{HB84}
+D.~R.~Heath-Brown, \emph{Diophantine approximation with square-free numbers}, Math. Z. \textbf{187} (1984), 335--344.
+
+\bibitem[CD23]{CD23}
+S.~Chow and R.~Dietmann, \emph{Towards van der Waerden's conjecture}, Trans. Amer. Math. Soc. \textbf{376} (2023), 2739--2785.
+
+\bibitem[Kan15]{Kan15}
+D.~Kane, \emph{On the number of ABC solutions with restricted radical sizes}, J. Number Theory \textbf{154} (2015), 32--43.
+
+\bibitem[Mas84]{Mas84}
+R.~C.~Mason, \emph{Diophantine Equations over Function Fields}, London Math. Soc. Lecture Note Ser., vol.~96, Cambridge Univ. Press, 1984.
+
+\bibitem[Maz00]{Maz00}
+B.~Mazur, \emph{Questions about powers of numbers}, Notices Amer. Math. Soc. \textbf{47} (2000), 195--202.
+
+\bibitem[Pas24]{Pas24}
+H.~Pasten, \emph{The largest prime factor of $n^2+1$ and improvements on subexponential ABC}, Invent. Math. \textbf{236} (2024), 373--385.
+
+\bibitem[Sto81]{Sto81}
+W.~W.~Stothers, \emph{Polynomial identities and Hauptmoduln}, Quart. J. Math. Oxford Ser. (2) \textbf{32} (1981), no.~3, 349--370.
+
+\bibitem[SY01]{SY01}
+C.~L.~Stewart and K.~Yu, \emph{On the $abc$ conjecture, II}, Duke Math. J. \textbf{108} (2001), no.~1, 169--181.
+
+\end{thebibliography}
+
+\end{document}
